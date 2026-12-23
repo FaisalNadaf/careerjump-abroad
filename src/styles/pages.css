@@ -919,7 +919,8 @@
 /* ---------- Logos ---------- */
 .logos {
 	display: grid;
-	grid-template-columns: 1fr 1.35fr 1fr;
+	grid-template-columns: repeat(3, auto);
+	justify-content: space-between;
 	gap: 24px 40px;
 }
 
