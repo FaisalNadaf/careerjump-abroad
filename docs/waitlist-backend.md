@@ -226,3 +226,16 @@ row. This needs a site key (public) and a secret key (keep it in Apps Script
 **Script properties**, never in a `VITE_*` variable). `UrlFetchApp` also needs
 `https://www.googleapis.com/auth/script.external_request` added to `oauthScopes`
 in `appsscript.json`.
+
+## Showing waitlist totals on the site
+
+Home and For Universities have a "Who has joined so far" section that stays
+hidden until real totals are added.
+
+1. In the sheet's Apps Script editor, choose `waitlistSummary` and press **Run**.
+2. Copy the result from the execution log.
+3. Paste it over `null` at the end of the `DEMAND` line in `src/data/company.ts`,
+   then rebuild and upload.
+
+Only counts are printed. Test rows and repeat emails are left out, and so are
+answers given by fewer than five people. The country is taken from the phone number.

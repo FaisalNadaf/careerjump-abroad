@@ -32,12 +32,13 @@ export function structuredData(route: Route, site: string) {
 			logo: `${site}/icon-192.png`,
 			email: CONTACT_EMAIL,
 			telephone: COMPANY.phone,
+			sameAs: [COMPANY.linkedin],
 			parentOrganization: {
 				"@type": "Organization",
 				name: COMPANY.legalName,
 				url: "https://cubiccode.in/",
 				foundingDate: COMPANY.founded,
-				sameAs: [COMPANY.linkedin],
+				sameAs: [COMPANY.parentLinkedin],
 			},
 			address: {
 				"@type": "PostalAddress",

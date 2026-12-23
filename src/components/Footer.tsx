@@ -1,6 +1,6 @@
 import { CONTACT_EMAIL, CUBICCODE_URL, asset } from "../config";
 import { COMPANY, GROUP, REGISTERED_ADDRESS } from "../data/company";
-import { Chat, Linkedin, Mail, Phone, Pin } from "./Icon";
+import { LinkedinLogo, Mail, MailLogo, Phone, Pin, WhatsappLogo } from "./Icon";
 import { LinkButton } from "./LinkButton";
 import { Logo } from "./Logo";
 import { Photo } from "./Photo";
@@ -61,18 +61,18 @@ export function Footer({ cta }: { cta?: boolean }) {
 						<p className="footer__tagline">International executive education for working professionals.</p>
 						<ul className="footer__social">
 							<li>
-								<a href={COMPANY.linkedin} rel="noopener" aria-label="Cubiccode on LinkedIn">
-									<Linkedin size={20} />
+								<a href={COMPANY.linkedin} rel="noopener" aria-label="CareerJump on LinkedIn">
+									<LinkedinLogo />
 								</a>
 							</li>
 							<li>
 								<a href={COMPANY.whatsappHref} rel="noopener" aria-label="WhatsApp">
-									<Chat size={20} />
+									<WhatsappLogo />
 								</a>
 							</li>
 							<li>
 								<a href={`mailto:${CONTACT_EMAIL}`} aria-label="Email">
-									<Mail size={20} />
+									<MailLogo />
 								</a>
 							</li>
 						</ul>

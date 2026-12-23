@@ -190,6 +190,60 @@ function testSubmission() {
   console.log(response.getContent());
 }
 
+/**
+ * Logs waitlist totals for the website, ready to paste over `null` in
+ * src/data/company.ts (DEMAND). Only counts leave the sheet, never names or
+ * contact details, and answers given by fewer than five people are left out.
+ */
+function waitlistSummary() {
+  const MIN_GROUP = 5;
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(CONFIG.SHEET_NAME);
+  if (!sheet || sheet.getLastRow() < 2) return console.log("No registrations yet.");
+
+  const headers = headerRow_(sheet);
+  const cell = (row, header) => String(row[headers.indexOf(header)] || "").trim();
+  // One row per person: skip test rows and keep each email's latest registration.
+  const people = {};
+  sheet
+    .getRange(2, 1, sheet.getLastRow() - 1, headers.length)
+    .getValues()
+    .forEach((row, i) => {
+      const email = cell(row, "Email").toLowerCase();
+      if (email.endsWith("@example.com") || cell(row, "Source") === "apps-script-editor-test") return;
+      if (!row.some((value) => value !== "")) return;
+      people[email || `row ${i}`] = row;
+    });
+  const rows = Object.keys(people).map((key) => people[key]);
+
+  const count = (header) => {
+    const totals = {};
+    rows.forEach((row) => {
+      const answer = cell(row, header);
+      if (answer) totals[answer] = (totals[answer] || 0) + 1;
+    });
+    return Object.keys(totals).map((answer) => [answer, totals[answer]]);
+  };
+  const groups = [
+    ["Experience", "Experience"],
+    ["Industry", "Industry"],
+    ["Programme area", "Programme"],
+    ["Preferred place to study", "Preferred Region"],
+    ["Country of phone number", "Phone Country"],
+  ]
+    .map(([title, header]) => ({
+      title,
+      rows: count(header)
+        .filter(([, n]) => n >= MIN_GROUP)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 6),
+    }))
+    .filter((group) => group.rows.length);
+
+  const asOf = Utilities.formatDate(new Date(), "Asia/Kolkata", "d MMMM yyyy");
+  const summary = { professionals: rows.length, countries: count("Phone Country").length, asOf, groups };
+  console.log(JSON.stringify(summary, null, 2));
+}
+
 /* ------------------------------------------------------------------ */
 /* Helpers                                                             */
 /* ------------------------------------------------------------------ */

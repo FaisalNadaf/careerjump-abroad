@@ -23,7 +23,8 @@ export const COMPANY = {
 		country: "India",
 	},
 	workOffice: "75/1B, First Floor, Ashoka Heights, Deshmukh Road, Tilakwadi, Belagavi, Karnataka 590006, India",
-	linkedin: "https://www.linkedin.com/company/cubiccode/",
+	linkedin: "https://www.linkedin.com/company/careerjump-global/",
+	parentLinkedin: "https://www.linkedin.com/company/cubiccode/",
 } as const;
 
 /** Same hours as COMPANY.hours, day by day. An empty time means closed. */
@@ -111,13 +112,15 @@ export const GROUP = [
 export interface DemandSnapshot {
 	professionals: number;
 	countries: number;
-	averageYears: number;
 	/** e.g. "15 January 2027" */
 	asOf: string;
+	/** One chart per group: answers and how many people gave each. */
+	groups: Array<{ title: string; rows: Array<[string, number]> }>;
 }
 
 /**
- * Real waitlist totals. While this is null, the snapshot is hidden everywhere.
- * Fill it in from the waitlist Google Sheet only; never estimate.
+ * Real waitlist totals. While this is null, the section is hidden everywhere.
+ * To fill it in, run `waitlistSummary` in the waitlist sheet's script editor and
+ * paste the result here (docs/waitlist-backend.md). Never estimate.
  */
 export const DEMAND: DemandSnapshot | null = null as DemandSnapshot | null;

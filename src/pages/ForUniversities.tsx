@@ -193,6 +193,32 @@ export default function ForUniversities({ route }: PageProps) {
 					<a href={asset("about/")}>More about the company</a>
 				</p>
 			</Section>
+			<Section id="partner-pack" title="Take the details to your colleagues" dark>
+				<div className="pack">
+					<img
+						src={asset("images/partner-pack-cover.webp")}
+						alt="Cover of the CareerJump university partner pack"
+						width={1123}
+						height={794}
+						loading="lazy"
+						decoding="async"
+						data-reveal
+					/>
+					<div>
+						<p>The partner pack puts everything a university needs for a first discussion into 11 pages.</p>
+						<ul className="ticks">
+							<li>Who we are and who you will work with</li>
+							<li>The market in India, with sources</li>
+							<li>Who does what, before and during a programme</li>
+							<li>Brand protection, partnership options and next steps</li>
+						</ul>
+						<LinkButton variant="light" href={asset("downloads/careerjump-partner-pack.pdf")} download>
+							Download the partner pack
+						</LinkButton>
+						<p className="pack__size">PDF, 2 MB</p>
+					</div>
+				</div>
+			</Section>
 			<Section id="faq" title="Questions universities ask">
 				<Feature photo="honest-conversation" flip>
 					<div className="faq">

@@ -1,5 +1,6 @@
 import { asset } from "../config";
 import { DEMAND } from "../data/company";
+import { REACH } from "../data/partnership";
 import { LinkButton } from "./LinkButton";
 import { GroupLogos } from "./GroupLogos";
 import { Feature, Section } from "./Page";
@@ -36,18 +37,62 @@ export function DemandSnapshot() {
 			<dl className="stats">
 				<div>
 					<dt>Professionals registered</dt>
-					<dd>{DEMAND.professionals}</dd>
+					<dd>{DEMAND.professionals.toLocaleString("en-IN")}</dd>
 				</div>
 				<div>
 					<dt>Countries</dt>
 					<dd>{DEMAND.countries}</dd>
 				</div>
-				<div>
-					<dt>Average years of experience</dt>
-					<dd>{DEMAND.averageYears}</dd>
-				</div>
 			</dl>
-			<p className="note">Founding waitlist totals as of {DEMAND.asOf}.</p>
+			<div className="demand">
+				{DEMAND.groups.map((g) => {
+					const max = Math.max(...g.rows.map(([, n]) => n));
+					return (
+						<div key={g.title}>
+							<h3>{g.title}</h3>
+							<dl>
+								{g.rows.map(([label, n]) => (
+									<div key={label}>
+										<dt>{label}</dt>
+										<dd>{n.toLocaleString("en-IN")}</dd>
+										<svg width="100%" height="8" aria-hidden="true">
+											<rect width={`${(n / max) * 100}%`} height="8" rx="2" />
+										</svg>
+									</div>
+								))}
+							</dl>
+						</div>
+					);
+				})}
+			</div>
+			<p className="note">Waitlist totals as of {DEMAND.asOf}. Answers given by fewer than five people are not shown.</p>
+		</Section>
+	);
+}
+
+/** The reach figures from For Universities, in short form for the homepage. */
+export function Audience() {
+	return (
+		<Section id="audience" title="The audience behind CareerJump" tint>
+			<div className="audience">
+				<div className="audience__photo" data-reveal>
+					<Photo name="leader-briefing-team" alt="" sizes="(min-width: 900px) 520px, 100vw" />
+				</div>
+				<div>
+					<dl className="audience__figures">
+						{REACH.items.map((r) => (
+							<div key={r.label} data-reveal>
+								<dt>{r.label}</dt>
+								<dd>{r.value}</dd>
+							</div>
+						))}
+					</dl>
+					<p className="note">CareerJump figures, {REACH.asOf}.</p>
+					<LinkButton variant="outline" href={asset("for-universities/#audience")}>
+						What this means for universities
+					</LinkButton>
+				</div>
+			</div>
 		</Section>
 	);
 }

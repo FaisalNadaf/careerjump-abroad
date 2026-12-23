@@ -2,7 +2,7 @@ import { Benefits } from "../components/Benefits";
 import { Destinations } from "../components/Destinations";
 import { FinalCta } from "../components/FinalCta";
 import { Hero } from "../components/Hero";
-import { DemandSnapshot, TwoPaths, WhoWeAre } from "../components/HomeSections";
+import { Audience, DemandSnapshot, TwoPaths, WhoWeAre } from "../components/HomeSections";
 import { Programmes } from "../components/Programmes";
 import { WaitlistSection } from "../components/waitlist/WaitlistSection";
 
@@ -15,6 +15,7 @@ export default function Home() {
 			<WaitlistSection />
 			<Benefits />
 			<Programmes />
+			<Audience />
 			<DemandSnapshot />
 			<WhoWeAre />
 			<FinalCta />

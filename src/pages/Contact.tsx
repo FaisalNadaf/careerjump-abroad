@@ -18,7 +18,7 @@ const CHANNELS = [
 	{ icon: Mail, title: "Email", value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
 	{ icon: Phone, title: "Phone", value: COMPANY.phone, href: COMPANY.phoneHref },
 	{ icon: Chat, title: "WhatsApp", value: "Send a message", href: COMPANY.whatsappHref },
-	{ icon: Linkedin, title: "LinkedIn", value: "Cubiccode", href: COMPANY.linkedin },
+	{ icon: Linkedin, title: "LinkedIn", value: "CareerJump", href: COMPANY.linkedin },
 ];
 
 export default function Contact({ route }: PageProps) {

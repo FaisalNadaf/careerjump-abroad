@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<title>CareerJump: university partner pack</title>
+<!-- Source of public/downloads/careerjump-partner-pack.pdf. How to rebuild it: README.md, "Partner pack".
+     Facts match src/data/company.ts and src/data/partnership.ts. Change both together. -->
+<style>
+@font-face { font-family: Hanken; src: url(../../public/fonts/hanken-grotesk-normal-latin.woff2); font-weight: 100 900; }
+@font-face { font-family: News; src: url(../../public/fonts/newsreader-normal-latin.woff2); font-weight: 200 800; }
+@page { size: 297mm 210mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: 400 12.5pt/1.5 Hanken, sans-serif; color: #0d1b3e; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.p { position: relative; width: 297mm; height: 210mm; overflow: hidden; break-after: page; padding: 17mm 18mm 20mm; }
+.p:last-child { break-after: auto; }
+h1, h2, .n { font-family: News, serif; font-weight: 500; letter-spacing: -.015em; line-height: 1.08; }
+h1 { font-size: 50pt; }
+h2 { font-size: 32pt; max-width: 200mm; }
+h3 { font-size: 14pt; font-weight: 600; line-height: 1.3; }
+ul { list-style: none; }
+a { color: #1546b8; }
+.lead { margin-top: 4mm; max-width: 175mm; color: #3b4a6b; font-size: 14pt; }
+.muted { color: #5b6884; }
+.foot { position: absolute; inset: auto 18mm 8mm; display: flex; justify-content: space-between; color: #5b6884; font-size: 9pt; }
+.dark { background: #0d1b3e; color: #fff; }
+.dark .lead, .dark .muted, .dark .foot { color: #d5dbea; }
+.dark a { color: #b9cffb; }
+.cover { padding: 0; background: #07122b; color: #fff; }
+.cover > img.bg { position: absolute; inset: 0 0 0 auto; width: 165mm; height: 100%; object-fit: cover; }
+.cover div { position: absolute; inset: 0 auto 0 0; width: 146mm; padding: 18mm; background: #07122b; display: flex; flex-direction: column; justify-content: space-between; }
+.cover .logo { width: 62mm; }
+.cover p { color: #d5dbea; font-size: 15pt; margin-top: 6mm; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; margin-top: 9mm; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9mm; margin-top: 9mm; }
+.facts { display: grid; grid-template-columns: 45mm 1fr; row-gap: 3mm; }
+.facts dt { color: #5b6884; }
+.facts dd { font-weight: 500; }
+.co li { display: grid; grid-template-columns: 17mm 1fr; gap: 5mm; padding: 4.5mm 0; border-top: .3mm solid #d9deea; }
+.co li:first-child { border: 0; padding-top: 0; }
+.co img { width: 17mm; height: 17mm; object-fit: contain; }
+.co p { font-size: 11.5pt; }
+.who { display: grid; grid-template-columns: 58mm 1fr; gap: 7mm; }
+.who img { width: 58mm; height: 78mm; object-fit: cover; object-position: top; border-radius: 3mm; }
+.who p { color: #1546b8; font-weight: 600; font-size: 11.5pt; margin: 1mm 0 3mm; }
+.tick li { position: relative; padding-left: 7mm; margin-top: 2.2mm; }
+.tick li::before { content: ""; position: absolute; left: .5mm; top: 1.6mm; width: 3.6mm; height: 1.8mm; border: solid #1a56db; border-width: 0 0 .6mm .6mm; transform: rotate(-45deg); }
+.dark .tick li::before { border-color: #6198ff; }
+.figs { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm 14mm; }
+.n { font-size: 34pt; }
+.mk .n { font-size: 24pt; white-space: nowrap; }
+.src { position: absolute; inset: auto 18mm 16mm; font-size: 8.5pt; line-height: 1.45; color: #5b6884; }
+.bars { display: grid; gap: 4mm; margin-top: 5mm; }
+.bars div { height: 11mm; padding: 0 4mm; border-radius: 0 2mm 2mm 0; background: #1a56db; color: #fff; display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
+.b1 { width: 100%; } .b2 { width: 84.8%; } .b3 { width: 68.9%; }
+.half { padding-left: 128mm; }
+.half > img { position: absolute; inset: 0 auto 0 0; width: 112mm; height: 100%; object-fit: cover; }
+.half .foot, .half .src { left: 128mm; }
+table { width: 100%; margin-top: 7mm; border-collapse: collapse; font-size: 11.5pt; }
+th, td { text-align: left; padding: 2.15mm 4mm; border-bottom: .3mm solid #d9deea; vertical-align: top; }
+thead th { background: #0d1b3e; color: #fff; }
+tbody th { font-weight: 500; }
+.lead-role { color: #1546b8; font-weight: 700; }
+.areas li { padding: 2.4mm 0; border-bottom: .3mm solid #d9deea; font-weight: 600; font-size: 13pt; }
+.fmt { display: flex; gap: 12mm; margin: 7mm 0 5mm; }
+.fmt .n { font-size: 22pt; }
+.opt img { width: 100%; height: 48mm; object-fit: cover; border-radius: 3mm; margin-bottom: 4mm; }
+.steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm 9mm; margin-top: 8mm; }
+.steps li { counter-increment: s; border-top: .6mm solid #6198ff; padding-top: 3mm; font-size: 11.5pt; }
+.steps h3::before { content: counter(s) ". "; }
+.contact { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; margin-top: 9mm; padding: 6mm 8mm; border-radius: 3mm; background: #fff; color: #0d1b3e; }
+.dark .contact a { color: #1546b8; font-weight: 600; text-decoration: none; }
+.dark .contact .muted { color: #5b6884; font-size: 10pt; }
+</style>
+</head>
+<body>
+
+<section class="p cover">
+	<img class="bg" src="../../public/images/site/london-westminster.jpg" alt="" />
+	<div>
+		<img class="logo" src="../../public/brand/careerjump-logo-white.png" alt="CareerJump" />
+		<section><h1>University partner pack</h1>
+		<p>Reach experienced working professionals for your executive programmes, and keep full academic control.</p></section>
+		<p>December 2026</p>
+	</div>
+</section>
+
+<section class="p">
+	<h2>Who we are</h2>
+	<p class="lead">CareerJump connects experienced professionals with executive education from international universities. We are now establishing our first university partnerships.</p>
+	<div class="two">
+		<dl class="facts">
+			<dt>Run by</dt><dd>Cubiccode Digital Media LLP</dd>
+			<dt>Founded</dt><dd>2016, in Belagavi, India</dd>
+			<dt>Quality</dt><dd>ISO 9001:2015 certified, valid to 23 January 2028</dd>
+			<dt>Track record</dt><dd>700+ projects for 500+ clients (Cubiccode)</dd>
+			<dt>Training</dt><dd>5,000+ learners trained by the group’s institute</dd>
+			<dt>Recognition</dt><dd>Silver, Web Application Development Company of the Year, IAMAI India Digital Awards 2026</dd>
+			<dt>Work office</dt><dd>75/1B, First Floor, Ashoka Heights, Deshmukh Road, Tilakwadi, Belagavi, Karnataka 590006, India</dd>
+		</dl>
+		<ul class="co">
+			<li><img src="../../public/brand/careerjump-mark.webp" alt="" /><section><h3>CareerJump</h3><p>International executive education. We find and support learners. The university teaches, decides on admission and awards the certificate.</p></section></li>
+			<li><img src="../../public/brand/cubiccode-mark.webp" alt="" /><section><h3>Cubiccode</h3><p>The technology company behind the group. It designs and builds digital products for businesses.</p></section></li>
+			<li><img src="../../public/brand/bift-mark.webp" alt="" /><section><h3>Belgaum Institute of Future Technologies</h3><p>The group’s training institute, with career-focused diplomas in data, development, marketing and enterprise software.</p></section></li>
+		</ul>
+	</div>
+	<p class="foot"><span>CareerJump partner pack</span><span>2</span></p>
+</section>
+
+<section class="p">
+	<h2>Who you will work with</h2>
+	<div class="two">
+		<div class="who"><img src="../../public/images/site/sarvesh-kakkeri.jpg" alt="Sarvesh Kakkeri" /><section><h3>Sarvesh Kakkeri</h3><p>Program Director, CareerJump, and Co-Founder, Cubiccode</p>
+			<ul class="tick"><li>Leads university partnerships at CareerJump</li><li>Over 10 years building technology and education businesses</li><li>Executive programme at IIM Calcutta</li><li>TEDxSJEC speaker, 2020</li><li>Organiser of GDG Belgaum, a developer community with 4,700+ members</li></ul></section></div>
+		<div class="who"><img src="../../public/images/site/shivani-jadhav.jpg" alt="Shivani Jadhav" /><section><h3>Shivani Jadhav</h3><p>Co-Founder, Cubiccode Digital Media LLP</p>
+			<ul class="tick"><li>Co-founded Cubiccode in Belagavi in 2016</li><li>Organiser of the GDG Belgaum developer community</li><li>Women Techmakers Ambassador</li></ul></section></div>
+	</div>
+	<p class="foot"><span>LinkedIn: <a href="https://www.linkedin.com/in/sarveshkakkeri/">Sarvesh Kakkeri</a>, <a href="https://www.linkedin.com/in/shivani-jadhav14/">Shivani Jadhav</a></span><span>3</span></p>
+</section>
+
+<section class="p">
+	<h2>Why India, and why now</h2>
+	<p class="lead">A large workforce is under pressure to learn new skills, and fewer people are leaving the country to do it.</p>
+	<div class="two">
+		<div class="figs mk">
+			<div><p class="n">616 million</p><p>people in work across India</p></div>
+			<div><p class="n">145 million</p><p>of them on a regular wage or salary</p></div>
+			<div><p class="n">Nearly 6 million</p><p>people in the technology industry</p></div>
+			<div><p class="n">2.36 million</p><p>people in 2,117 global capability centres run by international companies</p></div>
+		</div>
+		<div><h3>Students leaving India to study</h3>
+			<div class="bars"><div class="b1"><span>2023</span><span>908,000</span></div><div class="b2"><span>2024</span><span>770,000</span></div><div class="b3"><span>2025</span><span>626,000</span></div></div>
+		</div>
+	</div>
+	<p class="src">Sources: <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2259797">Periodic Labour Force Survey 2025, Government of India</a> (the salaried total is our calculation from its 23.6% share). <a href="https://yourstory.com/enterprise-story/2026/02/india-tech-industry-revenue-to-touch-315-billion-in-fy26-nasscom">Nasscom Annual Strategic Review 2026</a>. <a href="https://zinnov.com/centers-of-excellence/zinnov-nasscom-india-gcc-landscape-2026-report/">Nasscom and Zinnov, GCC Landscape in India 2026</a>. Bureau of Immigration figures given to the Rajya Sabha, <a href="https://www.business-standard.com/immigration/indian-students-going-abroad-fall-31-in-3-years-as-visa-rules-tighten-126021200374_1.html">reported in February 2026</a>.</p>
+	<p class="foot"><span>CareerJump partner pack</span><span>4</span></p>
+</section>
+
+<section class="p dark half">
+	<img src="../../public/images/site/discussing-options.jpg" alt="" />
+	<h2>The audience we already reach</h2>
+	<p class="lead">Working professionals from early career to senior leadership, who need to learn without stepping away from their jobs.</p>
+	<div class="figs" style="margin-top:12mm">
+		<div><p class="n">1.5M+</p><p>people reached by our content each month</p></div>
+		<div><p class="n">54,000+</p><p>enquiries generated</p></div>
+		<div><p class="n">1,800+</p><p>qualified enquiries, all organic</p></div>
+		<div><p class="n">9,000+</p><p>Instagram followers</p></div>
+	</div>
+	<p style="margin-top:12mm">A 25-seat pilot would need one in every 72 of those qualified enquiries.</p>
+	<p class="foot"><span>CareerJump figures, November 2026</span><span>5</span></p>
+</section>
+
+<section class="p">
+	<h2>Who does what</h2>
+	<p class="lead">You keep every academic decision. We do the work around it. Commercial terms, such as a revenue share, are agreed for each programme.</p>
+	<table>
+		<thead><tr><th>Activity</th><th>University</th><th>CareerJump</th></tr></thead>
+		<tbody>
+			<tr><th>Curriculum and faculty</th><td class="lead-role">Leads</td><td class="muted">Not involved</td></tr>
+			<tr><th>Admission decisions</th><td class="lead-role">Leads</td><td class="muted">Not involved</td></tr>
+			<tr><th>Live classes and recorded materials</th><td class="lead-role">Leads</td><td class="muted">Not involved</td></tr>
+			<tr><th>Assessment, certificate and alumni status</th><td class="lead-role">Leads</td><td class="muted">Not involved</td></tr>
+			<tr><th>Marketing and campaigns</th><td>Approves</td><td class="lead-role">Leads</td></tr>
+			<tr><th>Enquiries and counselling</th><td class="muted">Not involved</td><td class="lead-role">Leads</td></tr>
+			<tr><th>Collecting application documents</th><td>Reviews</td><td class="lead-role">Leads</td></tr>
+			<tr><th>Fee collection</th><td>Agreed per programme</td><td>Agreed per programme</td></tr>
+			<tr><th>Practical learner support</th><td>Shared</td><td>Shared</td></tr>
+			<tr><th>Reporting</th><td>Reviews</td><td class="lead-role">Leads</td></tr>
+		</tbody>
+	</table>
+	<p class="foot"><span>CareerJump partner pack</span><span>6</span></p>
+</section>
+
+<section class="p">
+	<h2>How a 24-week programme would run</h2>
+	<table style="font-size:12.5pt">
+		<thead><tr><th style="width:52mm">Stage</th><th>Your university</th><th>CareerJump</th></tr></thead>
+		<tbody>
+			<tr><th><h3>Attract and admit</h3>Before the programme</th><td>Sets the eligibility rules<br />Approves marketing material<br />Makes every admission decision</td><td>Marketing and enquiries<br />Career counselling<br />Application coordination</td></tr>
+			<tr><th><h3>Welcome learners</h3>Week 1</th><td>Faculty orientation<br />Programme introduction</td><td>Welcome kit and programme calendar<br />Access to the learning platform<br />A community for the cohort</td></tr>
+			<tr><th><h3>Teach</h3>Weeks 2 to 23</th><td>Three hours of live teaching a week<br />Assessment and grading</td><td>Class recordings and reminders<br />Learner support<br />Instalment follow-up</td></tr>
+			<tr><th><h3>Complete</h3>Week 24</th><td>The university certificate<br />Alumni status and a university email address, if you approve them</td><td>Ceremony arrangements<br />Alumni community<br />Guidance on what to study next</td></tr>
+		</tbody>
+	</table>
+	<p class="foot"><span>CareerJump partner pack</span><span>7</span></p>
+</section>
+
+<section class="p half">
+	<img src="../../public/images/site/lecturer-recording-lesson.jpg" alt="" />
+	<h2>Programmes we propose</h2>
+	<div class="fmt"><div><p class="n">24 weeks</p><p class="muted">Length</p></div><div><p class="n">3 hours a week</p><p class="muted">Live classes</p></div><div><p class="n">Online</p><p class="muted">While learners work</p></div></div>
+	<ul class="areas">
+		<li>AI and Business Transformation</li><li>Generative AI and Agentic AI for Leaders</li><li>Data Analytics and AI</li><li>Data Science and AI</li><li>Business Analytics and AI</li><li>Digital Marketing, AI and Growth Strategy</li><li>Product Management, Leadership and Growth</li><li>Strategic Leadership and General Management</li>
+	</ul>
+	<p style="margin-top:5mm" class="muted">We can also promote a programme you already teach. Nothing opens until your university has approved the curriculum, and you set the final length and timetable.</p>
+	<p class="foot"><span>CareerJump partner pack</span><span>8</span></p>
+</section>
+
+<section class="p half">
+	<img src="../../public/images/site/handshake-over-plans.jpg" alt="" />
+	<h2>How we protect your brand</h2>
+	<ul class="tick" style="margin-top:9mm;font-size:14pt">
+		<li>You approve marketing material before it is used.</li>
+		<li>We make no claims beyond what you have approved.</li>
+		<li>Everyone who speaks to learners follows a written code of conduct.</li>
+		<li>We do not promise admission, visas, jobs or credentials.</li>
+		<li>You see lead and enrolment reports, including what is not working.</li>
+		<li>Learners decide whether their details are shared with you, and data is used only for the purposes they agreed to.</li>
+		<li>Personal data is handled with GDPR and India’s DPDP Act in mind.</li>
+	</ul>
+	<p style="margin-top:9mm">Read the full standards at <a href="https://careerjump.co.in/quality-and-compliance/">careerjump.co.in/quality-and-compliance</a></p>
+	<p class="foot"><span>CareerJump partner pack</span><span>9</span></p>
+</section>
+
+<section class="p">
+	<h2>Partnership options</h2>
+	<p class="lead">We tailor the arrangement to your institution. We suggest starting with a pilot.</p>
+	<div class="three opt">
+		<div><img src="../../public/images/site/seminar-circle.jpg" alt="" /><h3>Pilot cohort</h3><p>One programme and one intake, to test fit with limited risk.</p><ul class="tick"><li>About 25 learners over 24 weeks</li><li>Review points agreed before launch</li></ul></div>
+		<div><img src="../../public/images/site/team-planning-wall.jpg" alt="" /><h3>Co-branded programme</h3><p>Shaped with you for a specific audience, under your academic control.</p><ul class="tick"><li>Your curriculum, faculty and certificate</li><li>Your approval on every use of your brand</li></ul></div>
+		<div><img src="../../public/images/site/leaders-reviewing-charts.jpg" alt="" /><h3>Multi-programme partnership</h3><p>Several programmes with a shared marketing calendar.</p><ul class="tick"><li>One plan across subjects</li><li>Quarterly reporting and review</li></ul></div>
+	</div>
+	<p class="foot"><span>CareerJump partner pack</span><span>10</span></p>
+</section>
+
+<section class="p dark">
+	<h2>How a partnership starts</h2>
+	<ol class="steps" style="list-style:none">
+		<li><h3>Intro call</h3><p>Share your goals and questions.</p></li>
+		<li><h3>Due diligence</h3><p>We send company documents and answer your checks.</p></li>
+		<li><h3>Sign and set up</h3><p>Agree scope, data, brand use and terms. Approve one programme’s curriculum and calendar.</p></li>
+		<li><h3>Fill the pilot</h3><p>About five months. We market the programme and counsel applicants. You admit the first 25 learners.</p></li>
+		<li><h3>Teach</h3><p>24 weeks. Your faculty teach live online for three hours a week.</p></li>
+		<li><h3>Review</h3><p>Compare results with the targets, then expand, change the plan or stop.</p></li>
+	</ol>
+	<div class="contact">
+		<div><p class="muted">Partnerships contact</p><h3>Sarvesh Kakkeri</h3></div>
+		<div><p class="muted">Email</p><a href="mailto:communication@careerjump.co.in">communication@careerjump.co.in</a></div>
+		<div><p class="muted">Phone and WhatsApp</p><a href="tel:+919108101795">+91 91081 01795</a></div>
+	</div>
+	<p style="margin-top:7mm">To book a call, send a short enquiry at <a href="https://careerjump.co.in/for-universities/#enquiry">careerjump.co.in/for-universities</a>, or follow <a href="https://www.linkedin.com/company/careerjump-global/">CareerJump on LinkedIn</a></p>
+	<p class="foot"><span>CareerJump partner pack</span><span>11</span></p>
+</section>
+</body>
+</html>

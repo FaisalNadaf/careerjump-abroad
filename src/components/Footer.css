@@ -126,13 +126,12 @@
 	place-items: center;
 	width: 44px;
 	height: 44px;
-	border: 1px solid var(--line-on-dark);
-	border-radius: 50%;
-	transition: background var(--dur-fast) ease;
+	border-radius: 11px;
+	transition: transform var(--dur-fast) ease;
 }
 
 .footer__social a:hover {
-	background: var(--blue-600);
+	transform: translateY(-3px);
 }
 
 .footer__contact {

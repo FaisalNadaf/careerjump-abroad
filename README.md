@@ -119,3 +119,11 @@ disclosure must stay.
   free licences, which don't require attribution. Sources and authors are listed
   in `video-credits.json` and `image-credits.json`.
 - The hero video, logo and favicon are existing CareerJump assets.
+
+## Partner pack
+
+`public/downloads/careerjump-partner-pack.pdf` is printed from
+`docs/partner-pack/partner-pack.html`. Its facts repeat `src/data/company.ts`,
+`src/data/partnership.ts` and the For Universities page, so change them together.
+To rebuild it, open the HTML file in Chrome and choose Print, Save as PDF, with
+no margins or headers and with background graphics on.
