@@ -1,80 +1,139 @@
-import { CONTACT_EMAIL, CUBICCODE_URL } from "../config";
-import { ArrowUpRight, Mail } from "./Icon";
+import { CONTACT_EMAIL, CUBICCODE_URL, asset } from "../config";
+import { COMPANY, GROUP, REGISTERED_ADDRESS } from "../data/company";
+import { Chat, Linkedin, Mail, Phone, Pin } from "./Icon";
+import { LinkButton } from "./LinkButton";
 import { Logo } from "./Logo";
+import { Photo } from "./Photo";
+import { waitlistUrl } from "./waitlist/WaitlistContext";
 import "./Footer.css";
 
-export function Footer() {
+const EXPLORE = [
+	["for-universities/", "For Universities"],
+	["programme-areas/", "Programme Areas"],
+	["how-it-works/", "How It Works"],
+	["insights/", "Insights"],
+	["join-the-waitlist/", "Join the Waitlist"],
+];
+const COMPANY_LINKS = [
+	["about/", "About"],
+	["contact/", "Contact"],
+	["quality-and-compliance/", "Quality and Compliance"],
+	["privacy-policy/", "Privacy Policy"],
+	["terms/", "Terms of Use"],
+	["cookie-policy/", "Cookie Policy"],
+];
+
+const LinkList = ({ title, links }: { title: string; links: string[][] }) => (
+	<nav aria-label={title}>
+		<h2 className="footer__heading">{title}</h2>
+		<ul>
+			{links.map(([href, label]) => (
+				<li key={href}>
+					<a href={asset(href)}>{label}</a>
+				</li>
+			))}
+		</ul>
+	</nav>
+);
+
+/** `cta` adds the photo invitation above the links; the homepage has its own. */
+export function Footer({ cta }: { cta?: boolean }) {
 	return (
 		<footer className="footer">
+			{cta && (
+				<section className="footer-cta" aria-labelledby="footer-cta-title">
+					<Photo name="paris-panorama" alt="" sizes="100vw" />
+					<div className="container footer-cta__content">
+						<h2 id="footer-cta-title">Study with the world without leaving your job</h2>
+						<div className="footer-cta__actions">
+							<LinkButton variant="light" href={waitlistUrl()}>
+								Join the waitlist
+							</LinkButton>
+							<a href={asset("for-universities/")}>I represent a university</a>
+						</div>
+					</div>
+				</section>
+			)}
 			<div className="container">
-				{/* Brand row: logo and tagline */}
-				<div className="footer__top">
+				<div className="footer__grid">
 					<div className="footer__brand">
-						<Logo loading="lazy" />
-						<p className="footer__tagline">
-							International Executive Education for working professionals.
-						</p>
+						<Logo tone="light" loading="lazy" />
+						<p className="footer__tagline">International executive education for working professionals.</p>
+						<ul className="footer__social">
+							<li>
+								<a href={COMPANY.linkedin} rel="noopener" aria-label="Cubiccode on LinkedIn">
+									<Linkedin size={20} />
+								</a>
+							</li>
+							<li>
+								<a href={COMPANY.whatsappHref} rel="noopener" aria-label="WhatsApp">
+									<Chat size={20} />
+								</a>
+							</li>
+							<li>
+								<a href={`mailto:${CONTACT_EMAIL}`} aria-label="Email">
+									<Mail size={20} />
+								</a>
+							</li>
+						</ul>
+					</div>
+					<LinkList title="Explore" links={EXPLORE} />
+					<LinkList title="Company" links={COMPANY_LINKS} />
+					<div>
+						<h2 className="footer__heading">Contact</h2>
+						<ul className="footer__contact">
+							<li>
+								<Mail size={18} />
+								<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+							</li>
+							<li>
+								<Phone size={18} />
+								<a href={COMPANY.phoneHref}>{COMPANY.phone}</a>
+							</li>
+							<li>
+								<Pin size={18} />
+								<address>{REGISTERED_ADDRESS}</address>
+							</li>
+						</ul>
 					</div>
 				</div>
 
-				{/* Disclosures: two text columns; the contact email fills the space under the shorter left one */}
-				<div className="footer__disclosures">
-					<section className="footer__partnership" aria-labelledby="footer-partnership">
-						<h2 id="footer-partnership" className="footer__heading">
-							University Partnership Disclosure
-						</h2>
-						<p>
-							We are currently in discussions with some esteemed international universities and
-							academic institutions.
-						</p>
-						<p>
-							Official university partnerships, programme details and credentials will be announced
-							once agreements are finalised.
-						</p>
-					</section>
-					<section className="footer__waitlist" aria-labelledby="footer-waitlist">
-						<h2 id="footer-waitlist" className="footer__heading">
-							Founding Waitlist Information
-						</h2>
-						<p>
-							Join the CareerJump Founding Waitlist to receive priority programme announcements and
-							early access to enrolment opportunities.
-						</p>
-						<p>
-							Seats in international executive education programmes and eligibility for university
-							alumni status will be limited.
-						</p>
-						<p>Our team will reach out to registered members when programmes launch.</p>
-						<p className="footer__emphasis">
-							Registration does not guarantee admission or reserve a seat.
-						</p>
-					</section>
-					<p className="footer__contact">
-						<span className="footer__contact-label">Contact us</span>
-						<a href={`mailto:${CONTACT_EMAIL}`} className="footer__link">
-							<Mail size={16} />
-							{CONTACT_EMAIL}
-						</a>
-					</p>
+				<div className="footer__group">
+					<h2 className="footer__heading">Part of the Cubiccode group</h2>
+					<ul>
+						{GROUP.filter((g) => g.href).map((g) => (
+							<li key={g.name}>
+								<a href={g.href} rel="noopener">
+									<span>
+										<img src={asset(`brand/${g.logo.file}`)} alt="" width={g.logo.w} height={g.logo.h} loading="lazy" decoding="async" />
+									</span>
+									{g.short}
+								</a>
+							</li>
+						))}
+					</ul>
 				</div>
+
+				<section className="footer__disclosure" aria-labelledby="footer-partnership">
+					<h2 id="footer-partnership" className="footer__heading">
+						University Partnership Disclosure
+					</h2>
+					<p>
+						CareerJump is currently establishing university partnerships. Programme details, entry
+						requirements, credentials and alumni benefits are set by each partner university and will
+						be announced once agreements are signed. Joining the waitlist does not guarantee admission
+						or reserve a seat.
+					</p>
+				</section>
 
 				<div className="footer__bottom">
 					<p>© 2026 CareerJump. All rights reserved.</p>
-					<p className="footer__legal">
+					<p>
 						A product of{" "}
-						<a
-							href={CUBICCODE_URL}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="footer__link">
-							Cubiccode Digital Media LLP
-							<ArrowUpRight size={14} />
-							<span className="sr-only">(opens in a new tab)</span>
+						<a href={CUBICCODE_URL} rel="noopener">
+							{COMPANY.legalName}
 						</a>
-						<span className="footer__sep" aria-hidden="true">
-							·
-						</span>
-						An ISO 9001:2015 Certified Company
+						, an ISO 9001:2015 certified company
 					</p>
 				</div>
 			</div>

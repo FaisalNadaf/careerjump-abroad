@@ -1,10 +1,10 @@
 [
   {
-    "file": "public/media/hero/hero-1280.mp4, public/media/hero/hero-poster.*",
-    "provider": "CareerJump (existing brand asset)",
-    "sourceUrl": "Original CareerJump landing page (Desktop/CareerJump/index.html)",
+    "file": "public/media/hero/hero-desktop.mp4, public/media/hero/hero-poster.*",
+    "provider": "CareerJump (supplied by the client)",
+    "sourceUrl": "Client-supplied file \"CAREER JUMP W.A HORIZONTAL 1.mp4\"",
     "license": "Owned/supplied by CareerJump",
-    "notes": "Re-encoded for web: 1280w desktop, audio removed"
+    "notes": "Desktop hero. Native 1500x800 59.94fps kept, H.264 High CRF 18 preset slow (visually lossless: SSIM 0.989, PSNR 43 dB vs source), audio removed, faststart; poster is the first frame"
   },
   {
     "file": "public/media/hero/hero-mobile.mp4, public/media/hero/hero-poster-mobile.webp",

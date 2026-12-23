@@ -1,6 +1,6 @@
 # Deployment security checklist
 
-The site is a static single-page app. Most hardening is already in the code;
+The site is a set of static, prerendered pages. Most hardening is already in the code;
 a few protections can only be set by the hosting platform.
 
 ## Already in the build
@@ -19,7 +19,7 @@ The meta CSP is:
 
 ```
 default-src 'self'; script-src 'self' 'sha256-…'; style-src 'self'; font-src 'self';
-img-src 'self' data:; media-src 'self'; connect-src 'self' <endpoint origin>;
+img-src 'self' data:; media-src 'self'; frame-src https://www.google.com; connect-src 'self' <endpoint origin>;
 object-src 'none'; base-uri 'self'; form-action 'self'
 ```
 
@@ -56,7 +56,5 @@ you extend it, check the browser console for violations, then enforce.
   Consider adding Turnstile or reCAPTCHA as well.
 - Restrict who can view and edit the waitlist Google Sheet, and keep 2-step
   verification on the owning Google account.
-- Publish a privacy notice covering what the form collects, why, who processes
-  it (Google), how long it is kept and how to request deletion (India's DPDP
-  Act; GDPR for EU visitors). Link it next to the consent checkbox and in the
-  footer. This needs review by someone qualified; it is not drafted here.
+- Have a qualified lawyer review `/privacy-policy/`, `/terms/` and
+  `/cookie-policy/`. They are drafts (India's DPDP Act; GDPR for EU visitors).

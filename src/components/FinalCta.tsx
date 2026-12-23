@@ -35,10 +35,9 @@ export function FinalCta() {
 						</span>
 					</h2>
 					<p className="final-cta__text">
-						You’ve invested years building your career. Now it’s time to take it further. Join the
-						CareerJump Founding Waitlist for early updates on international executive education programs
-						from global universities, opportunities to earn alumni status, and global professional
-						connections, all while you continue working.
+						You’ve invested years building your career. Join the CareerJump Founding Waitlist to hear
+						first when programmes and partner universities are announced, and to help shape the subjects
+						we bring to working professionals.
 					</p>
 					<div className="final-cta__action">
 						<Button size="lg" variant="light" onClick={() => open()}>

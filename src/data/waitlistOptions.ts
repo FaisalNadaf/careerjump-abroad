@@ -33,7 +33,7 @@ export const CAREER_GOALS = [
 ] as const;
 
 export const PROGRAMME_OPTIONS = [
-	...PROGRAMMES.map((p) => p.formOption),
+	...PROGRAMMES.map((p) => p.title),
 	"Other",
 	"Not Sure Yet",
 ];

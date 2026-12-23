@@ -32,7 +32,7 @@
 	--ink: var(--navy-900);
 	--ink-soft: #3b4a6b; /* 8.8:1 on white */
 	--ink-muted: #5b6884; /* ≥4.9:1 on white and ivory */
-	--placeholder: #6f7a92; /* 4.5:1 on white */
+	--placeholder: #667089; /* ≥4.5:1 on white */
 	--on-dark: rgb(255 255 255 / 0.92);
 	--on-dark-muted: rgb(255 255 255 / 0.78);
 	--line: rgb(var(--navy-900-rgb) / 0.1);

@@ -5,6 +5,21 @@
 # Don't list folder contents
 Options -Indexes
 
+# Unknown addresses show the site's own "page not found" page (with a 404 status)
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+
+	# One address for the site: www goes to the main domain
+	RewriteCond %{HTTP_HOST} ^www\.careerjump\.co\.in$ [NC]
+	RewriteRule ^(.*)$ https://careerjump.co.in/$1 [R=301,L]
+
+	# Pages from the old job board. "Gone" (410) tells search engines to drop them.
+	RewriteRule ^(careers|job-openings)(/.*)?$ - [G,L]
+	RewriteRule ^about-career-jump/?$ /about/ [R=301,L]
+</IfModule>
+
 # Correct type for the web app manifest
 AddType application/manifest+json .webmanifest
 

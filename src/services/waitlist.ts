@@ -34,9 +34,28 @@ export interface WaitlistPayload {
 	funding: string;
 	consent: "Yes";
 	consent_text: string;
+	share_consent: "Yes" | "No";
 	/** Hidden decoy field: non-empty means an automated submission. */
 	hp: string;
 	/** Time from first interaction to submit; very small values suggest a bot. */
+	elapsed_ms: number;
+}
+
+/** University enquiry (components/EnquiryForm.tsx); stored in its own sheet tab. */
+export interface PartnerPayload {
+	form: "partner";
+	submission_id: string;
+	submitted_at: string;
+	page_url: string;
+	institution: string;
+	name: string;
+	role: string;
+	email: string;
+	country: string;
+	programme: string;
+	message: string;
+	consent: "Yes";
+	hp: string;
 	elapsed_ms: number;
 }
 
@@ -89,7 +108,7 @@ function readAck(body: Json): boolean | null {
  * request" (no preflight), which Google Apps Script web apps accept.
  */
 export async function submitWaitlist(
-	payload: WaitlistPayload,
+	payload: WaitlistPayload | PartnerPayload,
 	endpoint: string = WAITLIST_ENDPOINT,
 ): Promise<void> {
 	if (!endpoint) {

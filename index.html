@@ -5,16 +5,9 @@
 		<meta
 			name="viewport"
 			content="width=device-width, initial-scale=1, viewport-fit=cover" />
-		<title>International Executive Education Programs for Working Professionals - CareerJump</title>
-		<meta
-			name="description"
-			content="International Executive Education Programs for Working Professionals - CareerJump" />
-		<meta
-			name="keywords"
-			content="international executive education, executive education for working professionals, global university credentials, executive programs India, university alumni status, AI for business leaders, generative AI executive program, data analytics executive program, leadership programme, CareerJump" />
-		<meta
-			name="robots"
-			content="index, follow, max-image-preview:large" />
+		<!-- seo:start (scripts/prerender.mjs writes this block for every page) -->
+		<title>CareerJump (development)</title>
+		<!-- seo:end -->
 		<meta
 			name="author"
 			content="CareerJump" />
@@ -50,51 +43,6 @@
 			rel="manifest"
 			href="/site.webmanifest" />
 
-		<!-- Open Graph -->
-		<meta
-			property="og:type"
-			content="website" />
-		<meta
-			property="og:site_name"
-			content="CareerJump" />
-		<meta
-			property="og:locale"
-			content="en_IN" />
-		<meta
-			property="og:title"
-			content="International Executive Education Programs for Working Professionals - CareerJump" />
-		<meta
-			property="og:description"
-			content="International Executive Education Programs for Working Professionals - CareerJump" />
-		<meta property="og:image" content="/og-image.jpg" />
-		<meta
-			property="og:image:type"
-			content="image/jpeg" />
-		<meta
-			property="og:image:width"
-			content="1200" />
-		<meta
-			property="og:image:height"
-			content="630" />
-		<meta
-			property="og:image:alt"
-			content="CareerJump: Earn a Global University Credential. Advance your career without leaving your job." />
-
-		<!-- Twitter / X -->
-		<meta
-			name="twitter:card"
-			content="summary_large_image" />
-		<meta
-			name="twitter:title"
-			content="International Executive Education Programs for Working Professionals - CareerJump" />
-		<meta
-			name="twitter:description"
-			content="International Executive Education Programs for Working Professionals - CareerJump" />
-		<meta name="twitter:image" content="/og-image.jpg" />
-		<meta
-			name="twitter:image:alt"
-			content="CareerJump: Earn a Global University Credential." />
-
 		<!-- Fonts are self-hosted (src/styles/fonts.css); preload the two used above the fold -->
 		<link
 			rel="preload"
@@ -109,6 +57,7 @@
 			href="/fonts/hanken-grotesk-normal-latin.woff2"
 			crossorigin />
 
+		<!-- home:start (removed from other pages) -->
 		<!-- Hero poster (LCP): media queries mirror the <picture> sources in Hero.tsx -->
 		<link
 			rel="preload"
@@ -125,6 +74,8 @@
 			media="(min-width: 768px), (orientation: landscape)"
 			fetchpriority="high" />
 
+		<!-- home:end -->
+
 		<!-- Boot loader styles (self-contained; see src/styles/loader.css) -->
 		<link
 			rel="stylesheet"
@@ -132,15 +83,23 @@
 
 		<script>
 			(function (root) {
-				root.classList.add("js", "is-loading");
+				root.classList.add("js");
+				// The intro plays on the homepage only, once per tab session.
+				if (location.pathname !== "/") return;
+				try {
+					if (sessionStorage.getItem("cj-intro")) return;
+					sessionStorage.setItem("cj-intro", "1");
+				} catch (e) {}
+				root.classList.add("intro", "is-loading");
 				// Safety net: never keep the page locked if the app fails to boot.
 				setTimeout(function () {
 					root.classList.remove("is-loading");
-				}, 6000);
+				}, 4000);
 			})(document.documentElement);
 		</script>
 	</head>
 	<body>
+		<!-- home:start -->
 		<!-- Boot loader: decorative, lifted by src/lib/loader.ts -->
 		<div
 			class="loader"
@@ -194,16 +153,7 @@
 				</p>
 			</div>
 		</div>
-		<noscript>
-			<header class="noscript-message">
-				<h1>Earn a Global University Credential.</h1>
-				<p>
-					Advance Your Career Without Leaving Your Job. International Executive
-					Education from Global Universities.
-				</p>
-				<p>Please enable JavaScript to join the CareerJump Founding Waitlist.</p>
-			</header>
-		</noscript>
+		<!-- home:end -->
 		<div id="root"></div>
 		<script
 			type="module"

@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { asset } from "../config";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { PROGRAMMES } from "../data/programmes";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { useReveal } from "../hooks/useReveal";
 import { cx } from "../lib/cx";
+import { styleRef } from "../lib/styleRef";
 import { ArrowUpRight } from "./Icon";
 import { ResponsiveImage } from "./ResponsiveImage";
-import { useWaitlist } from "./waitlist/WaitlistContext";
 import "./Programmes.css";
 
 /** Scroll distance (px) given to each programme while the stage is pinned. */
@@ -18,10 +19,9 @@ const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(mi
  * scrolling advances the programmes one by one; the preview cross-fades and the
  * list glides to keep the active row centred. The stage releases only after the
  * last programme. Below 900px it is a plain list with thumbnails.
- * Selecting a row scrolls to the waitlist form with that programme preselected.
+ * Selecting a row opens that programme area’s page.
  */
 export function Programmes() {
-	const { open } = useWaitlist();
 	const sectionRef = useReveal<HTMLElement>();
 	// Must match the pinned-stage media query in Programmes.css.
 	const isDesktop = useMediaQuery("(min-width: 900px) and (min-height: 560px)");
@@ -31,7 +31,6 @@ export function Programmes() {
 	const listRef = useRef<HTMLOListElement>(null);
 	const [active, setActive] = useState(0);
 	const [shift, setShift] = useState(0);
-	const select = useCallback((programme: string) => open({ programme }), [open]);
 	const current = PROGRAMMES[active];
 
 	/** Pinned geometry: scroll range and where the range starts on the page. */
@@ -113,27 +112,26 @@ export function Programmes() {
 			<div className="container">
 				<div className="section-head" data-reveal>
 					<div>
-						<p className="eyebrow">Executive Programmes</p>
+						<p className="eyebrow">Programme Areas</p>
 						<h2 id="programmes-title" className="section-title">
-							Choose the Executive Program That Matches <em>Your Career Goals</em>
+							Programme Areas <em>We Are Building</em>
 						</h2>
 					</div>
 					<div className="section-lede programmes__intro">
 						<p>
-							Explore 10 specialised Executive Programs across AI, Data Science, Business Analytics,
-							Leadership, Finance, Product Management and Digital Marketing.
+							Seven subject areas for working professionals. These are areas of interest, not
+							programmes on sale.
 						</p>
-						<p>
-							Learn from global universities, earn alumni status and build international
-							professional connections while continuing to work.
-						</p>
+						<p>Partner universities and programme details will be announced here.</p>
 					</div>
 				</div>
 
 				<div
 					className="px-scroller"
-					ref={scrollerRef}
-					style={{ "--px-steps": `${COUNT * STEP}px` } as CSSProperties}>
+					ref={(el) => {
+						scrollerRef.current = el;
+						styleRef({ "--px-steps": `${COUNT * STEP}px` })(el);
+					}}>
 					<div className="px" ref={stageRef}>
 						{/* Preview: decorative mirror of the active row */}
 						<div className="px__preview" aria-hidden="true" data-reveal>
@@ -154,10 +152,10 @@ export function Programmes() {
 								<span className="px__shade" />
 								<div className="px__caption" key={current.id}>
 									<span className="px__category">{current.category}</span>
-									<span className="px__kicker">Executive Program in</span>
-									<span className="px__title">{current.subject}</span>
+									<span className="px__kicker">Programme area</span>
+									<span className="px__title">{current.title}</span>
 									<span className="px__hint">
-										Select to register your interest
+										See what this area covers
 										<ArrowUpRight size={16} />
 									</span>
 								</div>
@@ -184,23 +182,22 @@ export function Programmes() {
 											/>
 										</span>
 										<div className="px__body">
-											<span className="px__row-kicker">Executive Program in</span>
-											<h3 className="px__row-title">{p.subject}</h3>
+											<span className="px__row-kicker">Programme area</span>
+											<h3 className="px__row-title">{p.title}</h3>
 										</div>
 										<span className="px__row-category">{p.category}</span>
 										<span className="px__go" aria-hidden="true">
 											<ArrowUpRight size={18} />
 										</span>
-										<button
-											type="button"
+										<a
+											href={asset(`programme-areas/${p.id}/`)}
 											className="px__select"
-											onClick={() => select(p.formOption)}
 											onFocus={(e) => {
-												// Keyboard only: a mouse click goes straight to the form instead.
+												// Keyboard only: a mouse click follows the link instead.
 												if (e.currentTarget.matches(":focus-visible")) focusRow(i);
 											}}>
-											<span className="sr-only">{p.title}. Register your interest.</span>
-										</button>
+											<span className="sr-only">Explore {p.title}</span>
+										</a>
 									</li>
 								))}
 							</ol>

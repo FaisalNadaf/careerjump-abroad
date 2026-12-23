@@ -62,6 +62,11 @@ export const ChevronDown = (p: IconProps) => (
 		<path d="m6 9 6 6 6-6" />
 	</Svg>
 );
+export const Menu = (p: IconProps) => (
+	<Svg {...p}>
+		<path d="M4 7h16M4 12h16M4 17h16" />
+	</Svg>
+);
 export const Close = (p: IconProps) => (
 	<Svg {...p}>
 		<path d="M18 6 6 18M6 6l12 12" />
@@ -70,16 +75,6 @@ export const Close = (p: IconProps) => (
 export const Check = (p: IconProps) => (
 	<Svg {...p}>
 		<path d="M20 6 9 17l-5-5" />
-	</Svg>
-);
-export const Pause = (p: IconProps) => (
-	<Svg {...p}>
-		<path d="M9 5v14M15 5v14" />
-	</Svg>
-);
-export const Play = (p: IconProps) => (
-	<Svg {...p}>
-		<path d="M7 4.5v15l12-7.5-12-7.5Z" fill="currentColor" stroke="none" />
 	</Svg>
 );
 export const Pin = (p: IconProps) => (
@@ -155,5 +150,39 @@ export const AlertCircle = (p: IconProps) => (
 export const Spinner = (p: IconProps) => (
 	<Svg {...p} className="spinner">
 		<path d="M12 3a9 9 0 1 0 9 9" />
+	</Svg>
+);
+export const Building = (p: IconProps) => (
+	<Svg {...p}>
+		<path d="M5 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M3 21h18M9 7h3M9 11h3M9 15h3" />
+	</Svg>
+);
+export const Calendar = (p: IconProps) => (
+	<Svg {...p}>
+		<rect x="3.5" y="5" width="17" height="16" rx="2" />
+		<path d="M3.5 10h17M8 3v4M16 3v4" />
+	</Svg>
+);
+export const Clock = (p: IconProps) => (
+	<Svg {...p}>
+		<circle cx="12" cy="12" r="9" />
+		<path d="M12 7v5l3.2 2" />
+	</Svg>
+);
+export const Phone = (p: IconProps) => (
+	<Svg {...p}>
+		<path d="M6.5 3.5h3l1.5 4-2 1.6a11.5 11.5 0 0 0 5.9 5.9l1.6-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z" />
+	</Svg>
+);
+export const Chat = (p: IconProps) => (
+	<Svg {...p}>
+		<path d="M4 20.5 5.4 16A8.5 8.5 0 1 1 8.6 19L4 20.5Z" />
+		<path d="M8.5 10.5h7M8.5 13.5h4.5" />
+	</Svg>
+);
+export const Linkedin = (p: IconProps) => (
+	<Svg {...p}>
+		<rect x="3.5" y="3.5" width="17" height="17" rx="3" />
+		<path d="M8 10.5V16M8 7.8v.01M12 16v-5.5M12 13.2c0-1.6 1-2.7 2.2-2.7S16 11.4 16 13v3" />
 	</Svg>
 );

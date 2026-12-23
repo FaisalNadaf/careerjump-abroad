@@ -247,6 +247,7 @@ export const PhoneField = memo(function PhoneField({
 /* ---------------------------------------------------------------- */
 
 interface CheckboxFieldProps {
+	id: string;
 	label: string;
 	checked: boolean;
 	required?: boolean;
@@ -255,6 +256,7 @@ interface CheckboxFieldProps {
 }
 
 export const CheckboxField = memo(function CheckboxField({
+	id,
 	label,
 	checked,
 	required,
@@ -263,16 +265,16 @@ export const CheckboxField = memo(function CheckboxField({
 }: CheckboxFieldProps) {
 	return (
 		<div className={cx("field", "field--full", "consent", error && "field--invalid")}>
-			<label className="consent__label" htmlFor="wl-consent">
+			<label className="consent__label" htmlFor={id}>
 				<input
-					id="wl-consent"
-					name="consent"
+					id={id}
+					name={id.replace(/^wl-/, "")}
 					type="checkbox"
 					className="consent__box"
 					checked={checked}
 					required={required}
 					aria-invalid={error ? true : undefined}
-					aria-describedby={error ? "wl-consent-error" : undefined}
+					aria-describedby={error ? `${id}-error` : undefined}
 					onChange={(e) => onChange(e.target.checked)}
 				/>
 				<span className="consent__text">
@@ -280,7 +282,7 @@ export const CheckboxField = memo(function CheckboxField({
 					<RequiredMark required={required} />
 				</span>
 			</label>
-			<FieldError id="wl-consent-error" message={error} />
+			<FieldError id={`${id}-error`} message={error} />
 		</div>
 	);
 });

@@ -348,7 +348,7 @@ legend.field__label {
 }
 
 .field__control::placeholder {
-	color: #6f7a92;
+	color: #667089;
 	opacity: 1;
 }
 
@@ -409,7 +409,7 @@ legend.field__label {
 }
 
 .select__control.is-placeholder {
-	color: #6f7a92;
+	color: #667089;
 }
 
 .select__control option {

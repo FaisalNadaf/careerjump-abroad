@@ -139,13 +139,19 @@
 /* ---------- Entrance ---------- */
 @media (prefers-reduced-motion: no-preference) {
 	.hero [data-enter] {
-		animation: hero-enter 1s var(--ease-out) both;
-		animation-delay: var(--d, 0ms);
+		animation: hero-enter 1s var(--ease-out) 100ms both;
 	}
 
 	.hero__line > span {
-		animation: hero-line 1.15s var(--ease-out) both;
-		animation-delay: var(--d, 0ms);
+		animation: hero-line 1.15s var(--ease-out) 200ms both;
+	}
+
+	.hero__line:nth-of-type(2) > span {
+		animation-delay: 320ms;
+	}
+
+	.hero__aside[data-enter] {
+		animation-delay: 600ms;
 	}
 
 	.hero__poster {
@@ -226,5 +232,34 @@
 @media (max-height: 640px) and (min-width: 768px) {
 	.hero__title {
 		font-size: clamp(2.4rem, 1rem + 4vw, 4.6rem);
+	}
+}
+
+/* Longer headline: smaller than a display word, still the largest text on the page. */
+.hero__title {
+	max-width: 28ch;
+	font-size: clamp(2.1rem, 1.1rem + 3.3vw, 4.4rem);
+	text-wrap: balance;
+	line-height: 1.04;
+}
+
+.hero__actions {
+	display: grid;
+	justify-items: start;
+	gap: 14px;
+}
+
+.hero__partner {
+	padding-block: 10px;
+	color: var(--white);
+	font-weight: 600;
+	text-underline-offset: 5px;
+	text-shadow: 0 1px 3px rgb(var(--navy-950-rgb) / 0.6);
+}
+
+@media (max-width: 767px) {
+	.hero__title {
+		max-width: none;
+		font-size: clamp(1.95rem, 1.1rem + 3.9vw, 2.6rem);
 	}
 }

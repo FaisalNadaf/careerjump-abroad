@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { BENEFITS } from "../data/benefits";
 import { useMediaQuery, usePrefersReducedMotion } from "../hooks/useMediaQuery";
 import { useReveal } from "../hooks/useReveal";
 import { cx } from "../lib/cx";
+import { styleRef } from "../lib/styleRef";
 import { Plus } from "./Icon";
 import { ResponsiveImage } from "./ResponsiveImage";
 import "./Benefits.css";
@@ -23,6 +24,7 @@ export function Benefits() {
 
 	// Auto-advance only where a panel change is a small part of the view (layout-shift budget).
 	const roomyViewport = useMediaQuery("(min-width: 1024px) and (min-height: 640px)");
+	const swipeable = useMediaQuery("(max-width: 767px)");
 	// The first benefit starts open, so entering the section never shifts layout.
 	const [active, setActive] = useState(0);
 	const [entered, setEntered] = useState(false);
@@ -70,7 +72,7 @@ export function Benefits() {
 					<div>
 						<p className="eyebrow">Career Impact</p>
 						<h2 id="benefits-title" className="section-title">
-							What International Executive Education Can Do for <em>Your Career?</em>
+							What International Executive Education Can Do for <em>Your Career</em>
 						</h2>
 					</div>
 					<p className="section-lede">
@@ -81,6 +83,9 @@ export function Benefits() {
 
 				<ol
 					ref={listRef}
+					// On phones this is a swipeable strip; make it scrollable by keyboard too.
+					tabIndex={swipeable ? 0 : undefined}
+					aria-label="Benefits"
 					className={cx("bx", entered && "is-in", !running && "is-paused")}
 					onPointerEnter={(e) => {
 						if (e.pointerType === "mouse") setPaused(true);
@@ -99,16 +104,16 @@ export function Benefits() {
 							<li
 								key={b.title}
 								className={cx("bx__item", isActive && "is-active")}
-								style={{ "--i": i } as CSSProperties}>
+								ref={styleRef({ "--i": String(i) })}>
 								<div className="bx__media" aria-hidden="true">
 									<ResponsiveImage
-										dir="benefits"
+										dir={b.image.dir}
 										name={b.image.name}
-										widths={[640, 960, 1440]}
+										widths={b.image.dir === "benefits" ? [640, 960, 1440] : [640, 960, 1280]}
 										sizes="(min-width: 768px) 55vw, 82vw"
 										alt=""
-										width={1440}
-										height={1080}
+										width={b.image.dir === "benefits" ? 1440 : 1280}
+										height={b.image.dir === "benefits" ? 1080 : 800}
 									/>
 								</div>
 								<span className="bx__shade" aria-hidden="true" />

@@ -7,7 +7,7 @@ interface Props {
 	/** Base file name; the largest width has no `-NNNw` suffix. */
 	name: string;
 	/** Generated widths in ascending order (see image-credits.json). */
-	widths: number[];
+	widths: readonly number[];
 	sizes: string;
 	alt: string;
 	width: number;

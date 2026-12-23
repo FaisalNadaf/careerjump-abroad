@@ -1,0 +1,170 @@
+import type { ReactNode } from "react";
+import { asset } from "../config";
+import { useReveal } from "../hooks/useReveal";
+import { cx } from "../lib/cx";
+import { ROUTES, type Route } from "../routes";
+import { Photo, type PhotoName } from "./Photo";
+
+/** Photo header for every page except Home, with breadcrumbs. Its height is the same everywhere (--hero-h). */
+export function PageHero({
+	route,
+	title,
+	lead,
+	photo,
+	media,
+	children,
+}: {
+	route: Route;
+	title: ReactNode;
+	lead?: ReactNode;
+	photo?: PhotoName;
+	/** Used instead of `photo` for images outside the site photo set. */
+	media?: ReactNode;
+	children?: ReactNode;
+}) {
+	const parent = ROUTES.find((r) => r.path === route.parent);
+	return (
+		<section className="page-hero" aria-labelledby="page-title">
+			<div className="page-hero__media">
+				{media ?? (photo && <Photo name={photo} alt="" sizes="100vw" eager />)}
+			</div>
+			<div className="container page-hero__content">
+				{!route.noindex && (
+					<nav className="crumbs" aria-label="Breadcrumb">
+						<ol>
+							<li>
+								<a href={asset("")}>Home</a>
+							</li>
+							{parent && (
+								<li>
+									<a href={asset(parent.path)}>{parent.name}</a>
+								</li>
+							)}
+							<li aria-current="page">{route.name}</li>
+						</ol>
+					</nav>
+				)}
+				<h1 id="page-title" className="page-hero__title">
+					{title}
+				</h1>
+				{lead && <p className="page-hero__lead">{lead}</p>}
+				{children && <div className="page-hero__actions">{children}</div>}
+			</div>
+		</section>
+	);
+}
+
+/** A titled page section. `tone` changes the background. */
+export function Section({
+	id,
+	title,
+	intro,
+	tint,
+	dark,
+	children,
+}: {
+	id: string;
+	title: ReactNode;
+	intro?: ReactNode;
+	tint?: boolean;
+	dark?: boolean;
+	children: ReactNode;
+}) {
+	const ref = useReveal<HTMLElement>();
+	return (
+		<section
+			id={id}
+			ref={ref}
+			className={cx("section block", tint && "block--tint", dark && "block--dark")}
+			aria-labelledby={`${id}-title`}>
+			<div className="container">
+				<div className="block__head" data-reveal>
+					<h2 id={`${id}-title`} className="block__title">
+						{title}
+					</h2>
+					{intro && <p className="section-lede">{intro}</p>}
+				</div>
+				{children}
+			</div>
+		</section>
+	);
+}
+
+/** Photo above a heading and text. The photo is never cropped below 3:2. */
+export function MediaCard({
+	photo,
+	title,
+	text,
+	number,
+	href,
+	children,
+}: {
+	photo: PhotoName;
+	title: ReactNode;
+	text?: ReactNode;
+	number?: number;
+	href?: string;
+	children?: ReactNode;
+}) {
+	return (
+		<article className={cx("media-card", href && "media-card--link")}>
+			<div className="media-card__img">
+				<Photo name={photo} alt="" />
+				{number !== undefined && <span className="media-card__num">{number}</span>}
+			</div>
+			<div className="media-card__body">
+				<h3>{href ? <a href={href}>{title}</a> : title}</h3>
+				{text && <p>{text}</p>}
+				{children}
+			</div>
+		</article>
+	);
+}
+
+export const MediaCards = ({
+	items,
+	columns = 3,
+}: {
+	items: Array<{ photo: PhotoName; title: string; text: ReactNode; href?: string }>;
+	columns?: 2 | 3;
+}) => (
+	<ul className={cx("media-cards", columns === 2 && "media-cards--two")}>
+		{items.map((c) => (
+			<li key={c.title} data-reveal>
+				<MediaCard {...c} />
+			</li>
+		))}
+	</ul>
+);
+
+/** Text beside a photo shown at its own proportions. */
+export const Feature = ({
+	photo,
+	flip,
+	caption,
+	children,
+}: {
+	photo: PhotoName;
+	flip?: boolean;
+	caption?: string;
+	children: ReactNode;
+}) => (
+	<div className={cx("feature", flip && "feature--flip")}>
+		<figure className="feature__media" data-reveal>
+			<Photo name={photo} sizes="(min-width: 1240px) 640px, (min-width: 900px) 52vw, 100vw" />
+			{caption && <figcaption>{caption}</figcaption>}
+		</figure>
+		<div className="feature__text" data-reveal>
+			{children}
+		</div>
+	</div>
+);
+
+/** Long-form text (articles and policies). */
+export const Prose = ({ children }: { children: ReactNode }) => (
+	<div className="section">
+		<div className="container">
+			<div className="prose">{children}</div>
+		</div>
+	</div>
+);

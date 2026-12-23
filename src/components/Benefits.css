@@ -42,7 +42,8 @@
 }
 
 .bx__item.is-active {
-	flex-grow: 4.6;
+	/* six panels: keeps the open card at ~53% of the row */
+	flex-grow: 5.75;
 	box-shadow: var(--shadow-lg);
 }
 
@@ -287,7 +288,7 @@
 	}
 
 	.bx__item.is-active {
-		flex-grow: 5.5;
+		flex-grow: 6.9;
 	}
 
 	.bx__content {

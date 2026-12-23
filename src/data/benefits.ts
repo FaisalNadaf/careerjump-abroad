@@ -3,53 +3,68 @@ export interface Benefit {
 	text: string;
 	/** Self-explanatory label shown vertically on the collapsed panel. */
 	label: string;
-	image: { name: string; alt: string };
+	image: { dir: "benefits" | "programmes"; name: string; alt: string };
 }
 
 export const BENEFITS: Benefit[] = [
 	{
-		title: "Earn Global University Credentials & Alumni Status",
-		text: "Learn with internationally recognised universities and, where eligible, join their global alumni community.",
-		label: "Global Credentials & Alumni Status",
+		title: "Learn from International Faculty",
+		text: "See how other markets approach the problems you face, with teaching led by the university’s own faculty.",
+		label: "International Faculty",
 		image: {
-			name: "graduates-with-diplomas",
-			alt: "Two graduates in caps and gowns holding their diplomas",
-		},
-	},
-	{
-		title: "Develop Skills for Leadership & Promotions",
-		text: "Sharpen the strategic thinking, decision-making and executive presence that senior roles demand.",
-		label: "Leadership & Promotions",
-		image: {
+			dir: "benefits",
 			name: "leader-presenting-to-team",
-			alt: "Business leader presenting a strategy to her team",
+			alt: "Presenter explaining a strategy to a small group",
 		},
 	},
 	{
-		title: "Network with Global Professionals & Leaders",
-		text: "Exchange ideas with experienced peers, faculty and industry leaders from around the world.",
-		label: "Global Professional Network",
+		title: "Build an International Perspective",
+		text: "Develop the cross-cultural confidence to work with colleagues, clients and partners in other countries.",
+		label: "International Perspective",
 		image: {
-			name: "professionals-networking-event",
-			alt: "Business professionals in conversation at a networking event",
-		},
-	},
-	{
-		title: "Prepare for International Career Opportunities",
-		text: "Build the global perspective and cross-cultural confidence to work across markets.",
-		label: "International Career Opportunities",
-		image: {
+			dir: "benefits",
 			name: "business-traveller-airport",
 			alt: "Business traveller with luggage checking the time at an airport",
 		},
 	},
 	{
-		title: "Learn AI, Data Analytics & Future-Ready Skills",
-		text: "Apply AI and data to real business decisions, without stepping away from your role.",
-		label: "AI, Data & Future-Ready Skills",
+		title: "Strengthen Your Leadership",
+		text: "Sharpen the strategic thinking and decision-making that senior roles demand.",
+		label: "Leadership & Strategy",
 		image: {
+			dir: "programmes",
+			name: "analysing-bar-charts",
+			alt: "Colleagues reviewing business performance charts together",
+		},
+	},
+	{
+		title: "Designed Around Your Work Schedule",
+		text: "We are focusing on live online programmes that working professionals can follow without leaving their jobs.",
+		label: "Fits Your Work Schedule",
+		image: {
+			dir: "programmes",
+			name: "professional-using-ai-tool",
+			alt: "Professional working on a laptop",
+		},
+	},
+	{
+		title: "Build a Global Peer Network",
+		text: "Exchange ideas with experienced professionals from other industries and countries.",
+		label: "Global Peer Network",
+		image: {
+			dir: "benefits",
+			name: "professionals-networking-event",
+			alt: "Business professionals in conversation at a networking event",
+		},
+	},
+	{
+		title: "Apply AI and Data to Real Decisions",
+		text: "Learn to use AI and data on the business questions already on your desk.",
+		label: "AI & Data in Practice",
+		image: {
+			dir: "benefits",
 			name: "executive-reviewing-data-screen",
-			alt: "Executive reviewing data and analytics on a large screen",
+			alt: "Executive reviewing analytics on a large screen",
 		},
 	},
 ];

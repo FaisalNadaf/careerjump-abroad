@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { asset } from "../config";
 import { useDecorativeVideoAllowed, useMediaQuery } from "../hooks/useMediaQuery";
 import { cx } from "../lib/cx";
@@ -11,16 +11,23 @@ const MOBILE_MEDIA = "(max-width: 767px) and (orientation: portrait)";
 const POSTER_DESKTOP = asset("media/hero/hero-poster.webp");
 const POSTER_MOBILE = asset("media/hero/hero-poster-mobile.webp");
 
-/** Entrance-animation delay, consumed by [data-enter] / .hero__line in Hero.css. */
-const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
-
 export function Hero() {
 	const { open } = useWaitlist();
-	const allowVideo = useDecorativeVideoAllowed();
+	const videoWanted = useDecorativeVideoAllowed();
+	// The poster is the first view; the video downloads only after the page has loaded.
+	const [pageLoaded, setPageLoaded] = useState(false);
+	const allowVideo = videoWanted && pageLoaded;
 	const isMobile = useMediaQuery(MOBILE_MEDIA);
 	const frameRef = useRef<HTMLDivElement>(null);
 	const videoRef = useRef<HTMLVideoElement>(null);
 	const [playing, setPlaying] = useState(false);
+
+	useEffect(() => {
+		const onLoad = () => setPageLoaded(true);
+		if (document.readyState === "complete") onLoad();
+		else window.addEventListener("load", onLoad, { once: true });
+		return () => window.removeEventListener("load", onLoad);
+	}, []);
 
 	// Play only while the hero is on screen (saves CPU/battery once scrolled past).
 	useEffect(() => {
@@ -72,31 +79,36 @@ export function Hero() {
 						tabIndex={-1}
 						onPlaying={() => setPlaying(true)}>
 						<source src={asset("media/hero/hero-mobile.mp4")} type="video/mp4" media={MOBILE_MEDIA} />
-						<source src={asset("media/hero/hero-1280.mp4")} type="video/mp4" />
+						<source src={asset("media/hero/hero-desktop.mp4")} type="video/mp4" />
 					</video>
 					<div className="hero__shade" />
 				</div>
 
 				<div className="hero__content">
-					<p className="hero__kicker" data-enter style={delay(100)}>
-						Earn a Global University Credential.
+					<p className="hero__kicker" data-enter>
+						Founding waitlist now open
 					</p>
 					<h1 id="hero-title" className="hero__title">
 						<span className="hero__line">
-							<span style={delay(200)}>Advance Your Career</span>
+							<span>International executive education,</span>
 						</span>{" "}
 						<span className="hero__line">
-							<span style={delay(320)}>Without Leaving Your Job.</span>
+							<span>built for professionals who can’t step away from their careers.</span>
 						</span>
 					</h1>
-					<div className="hero__aside" data-enter style={delay(600)}>
+					<div className="hero__aside" data-enter>
 						<p className="hero__desc">
-							International Executive Education from Global Universities. Earn Alumni Status, Build
-							Global Connections and Learn While You Work.
+							We are establishing partnerships with international universities to bring live online
+							executive programmes to working professionals.
 						</p>
-						<Button size="lg" variant="light" onClick={() => open()}>
-							Join the Waitlist
-						</Button>
+						<div className="hero__actions">
+							<Button size="lg" variant="light" onClick={() => open()}>
+								Join the waitlist
+							</Button>
+							<a className="hero__partner" href={asset("for-universities/")}>
+								University partners: work with us
+							</a>
+						</div>
 					</div>
 				</div>
 			</div>

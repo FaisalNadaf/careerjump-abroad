@@ -1,6 +1,8 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { usePrefersReducedMotion } from "../../hooks/useMediaQuery";
 import { createSubmissionId, describeSubmitError, submitWaitlist } from "../../services/waitlist";
+import { asset } from "../../config";
+import { styleRef } from "../../lib/styleRef";
 import { Button } from "../Button";
 import { AlertCircle, Check, ChevronLeft, Info } from "../Icon";
 import { CheckboxField, PhoneField, SelectField, TextField } from "./Fields";
@@ -21,11 +23,11 @@ import { useWaitlistRequest } from "./WaitlistContext";
 import "./WaitlistSection.css";
 
 type Status = "idle" | "submitting" | "success" | "error";
-type StringKey = Exclude<keyof WaitlistValues, "consent">;
+type StringKey = Exclude<keyof WaitlistValues, "consent" | "shareConsent">;
 
 const LAST_STEP = STEPS.length - 1;
 const DISCLAIMER = "Waitlist registration does not guarantee admission, a seat or alumni status.";
-const STRING_KEYS = Object.keys(INITIAL_VALUES).filter((k) => k !== "consent") as StringKey[];
+const STRING_KEYS = Object.keys(INITIAL_VALUES).filter((k) => !/consent/i.test(k)) as StringKey[];
 const FIELD_NAMES: FieldName[] = [
 	...STEPS.flatMap((s) => s.fields.map((f) => f.name)),
 	"industryOther",
@@ -88,7 +90,13 @@ export function WaitlistSection() {
 		return map;
 	}, [setField]);
 
-	const onConsentChange = useCallback((checked: boolean) => setField("consent", checked), [setField]);
+	const consentHandlers = useMemo(
+		() => ({
+			consent: (checked: boolean) => setField("consent", checked),
+			shareConsent: (checked: boolean) => setField("shareConsent", checked),
+		}),
+		[setField],
+	);
 
 	const blurHandlers = useMemo(() => {
 		const map = {} as Record<FieldName, () => void>;
@@ -329,12 +337,13 @@ export function WaitlistSection() {
 			case "checkbox":
 				return (
 					<CheckboxField
-						key="consent"
+						key={f.name}
+						id={controlId(f.name)}
 						label={f.label}
-						checked={values.consent}
+						checked={values[f.name]}
 						required={f.required}
 						error={error}
-						onChange={onConsentChange}
+						onChange={consentHandlers[f.name]}
 					/>
 				);
 		}
@@ -351,8 +360,7 @@ export function WaitlistSection() {
 						<div className="wl__intro">
 							<p className="wl__eyebrow">Waitlist Form</p>
 							<h2 id="wl-title" className="wl__title">
-								Join the Founding Waitlist for Priority Access to Upcoming International Executive
-								Programs.
+								Join the Founding Waitlist for News of International Executive Programmes.
 							</h2>
 							{selection && !succeeded && (
 								<p className="wl__selection">
@@ -412,7 +420,7 @@ export function WaitlistSection() {
 							<span className="wl__progress-track">
 								<span
 									className="wl__progress-fill"
-									style={{ transform: `scaleX(${succeeded ? 1 : (step + 1) / STEPS.length})` }}
+									ref={styleRef({ transform: `scaleX(${succeeded ? 1 : (step + 1) / STEPS.length})` })}
 								/>
 							</span>
 						</div>
@@ -429,8 +437,8 @@ export function WaitlistSection() {
 								</h3>
 								<p className="wl__success-text">
 									We’ve received your registration. Our team will reach out to{" "}
-									<strong>{values.email.trim()}</strong> with priority programme announcements and
-									early access to enrolment opportunities when programmes launch.
+									<strong>{values.email.trim()}</strong> when programmes and
+									partner universities are announced.
 								</p>
 								<p className="wl__note">
 									<Info size={16} />
@@ -478,7 +486,13 @@ export function WaitlistSection() {
 										{step === LAST_STEP && (
 											<p className="wl__note">
 												<Info size={16} />
-												<span>{DISCLAIMER}</span>
+												<span>
+													Read the{" "}
+													<a href={asset("privacy-policy/")} target="_blank" rel="noopener">
+														Privacy Policy<span className="sr-only"> (opens in a new tab)</span>
+													</a>
+													. {DISCLAIMER}
+												</span>
 											</p>
 										)}
 									</fieldset>

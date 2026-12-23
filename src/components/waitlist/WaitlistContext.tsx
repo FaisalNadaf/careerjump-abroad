@@ -1,3 +1,4 @@
+import { asset } from "../../config";
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 
 export interface WaitlistPrefill {
@@ -12,8 +13,14 @@ export interface OpenRequest {
 	prefill?: WaitlistPrefill;
 }
 
+/** Link to the waitlist page, optionally with answers preselected. */
+export function waitlistUrl(prefill: WaitlistPrefill = {}) {
+	const query = new URLSearchParams(Object.entries(prefill).filter(([, v]) => v)).toString();
+	return `${asset("join-the-waitlist/")}${query ? `?${query}` : ""}`;
+}
+
 interface WaitlistActions {
-	/** Scroll to the inline waitlist form, optionally preselecting answers. */
+	/** Scroll to the waitlist form, or go to its page when this page has none. */
 	open: (prefill?: WaitlistPrefill) => void;
 }
 
@@ -28,6 +35,10 @@ export function WaitlistProvider({ children }: { children: ReactNode }) {
 	const [request, setRequest] = useState<OpenRequest | null>(null);
 
 	const open = useCallback((prefill?: WaitlistPrefill) => {
+		if (!document.getElementById("waitlist")) {
+			window.location.assign(waitlistUrl(prefill));
+			return;
+		}
 		setRequest((prev) => ({ id: (prev?.id ?? 0) + 1, prefill }));
 	}, []);
 

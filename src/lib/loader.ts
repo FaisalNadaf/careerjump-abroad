@@ -1,8 +1,8 @@
 /** How long the intro shows before the curtain lifts, counted from navigation start. */
-const DURATION_MS = 3000;
+const DURATION_MS = 1400;
 
 /**
- * Lifts the boot loader in index.html 3s after navigation start (or at once
+ * Lifts the boot loader in index.html 1.4s after navigation start (or at once
  * if the app boots later than that). Without the loader, or when reduced
  * motion is preferred, the page is released straight away.
  */
@@ -11,7 +11,7 @@ export function dismissLoader() {
 	const loader = document.getElementById("loader");
 	const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-	if (!loader || reduced) {
+	if (!loader || reduced || !root.classList.contains("intro")) {
 		loader?.remove();
 		root.classList.remove("is-loading");
 		return;
@@ -23,7 +23,7 @@ export function dismissLoader() {
 			root.classList.remove("is-loading");
 			const remove = () => {
 				loader.remove();
-				root.classList.remove("is-loaded");
+				root.classList.remove("is-loaded", "intro");
 			};
 			loader.addEventListener("transitionend", (event) => {
 				if (event.target === loader) remove();

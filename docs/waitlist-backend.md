@@ -48,7 +48,7 @@ configured" error on submit. It never pretends to succeed.
 
   // Step 2 — Career & Programme Preferences
   "goal": "Move into Leadership",
-  "programme": "Executive Programme in Data Science & AI",
+  "programme": "Data, Analytics and AI",
   "programme_other": "",
   "region": "United Kingdom",
   "region_other": "",
@@ -59,7 +59,8 @@ configured" error on submit. It never pretends to succeed.
   "timeline": "3–6 Months",
   "funding": "Employer-Sponsored",
   "consent": "Yes",                     // always "Yes": submission is blocked without consent
-  "consent_text": "I consent to receive CareerJump Waitlist updates regarding Programme Information.",
+  "consent_text": "I agree to CareerJump contacting me by email, phone and WhatsApp about the waitlist and programmes, and to the Privacy Policy. [Optional sharing consent: No]",
+  "share_consent": "No",                // optional: "Yes" or "No"
 
   // Anti-abuse signals (the browser never blocks on these; the backend decides)
   "hp": "",                             // hidden decoy field: humans leave it empty
@@ -72,7 +73,14 @@ Keys shared with the original form keep their old names (`name`, `email`, `phone
 `region_other`, `format`, `budget`, `timeline`, `funding`, `consent`), so an existing
 sheet mapping keeps working.
 
-`apps-script/Code.gs` stores every key above except `phone_country_code` (already
+### University enquiry
+
+The For Universities and Contact pages send `"form": "partner"` with
+`submission_id`, `submitted_at`, `page_url`, `institution`, `name`, `role`,
+`email`, `country`, `programme` (optional), `message`, `consent`, `hp` and
+`elapsed_ms`. The script saves it to the **University Enquiries** tab.
+
+`apps-script/Code.gs` stores every waitlist key above except `phone_country_code` (already
 part of `phone`), `hp` and `elapsed_ms`; the last two are stored only on the
 flagged tab. The original form's `status` field no longer exists.
 
@@ -157,6 +165,11 @@ attached to one Google Sheet, and can only open that spreadsheet
 
 ### Changing the script later
 
+Version 2026-12-23 adds the *Consent to Share with University* column and the
+**University Enquiries** tab. Deploy it before publishing a build that has the
+university enquiry form: older versions reject those enquiries, and the form
+then offers email instead.
+
 Edit the code, then **Deploy → Manage deployments →** pencil icon **→ Version:
 New version → Deploy**. The `/exec` URL stays the same. Choosing **New
 deployment** instead creates a new URL, which you would then have to put in
@@ -167,6 +180,7 @@ deployment** instead creates a new URL, which you would then have to put in
 | Tab | Contents |
 | --- | --- |
 | **Waitlist** | One row per registration: *Received At* (Google's server time), every form answer, *Submission ID*, the browser timestamp, page URL and source. |
+| **University Enquiries** | Enquiries from the For Universities and Contact pages (`form: "partner"`). |
 | **Waitlist (flagged)** | Submissions that look automated (decoy field filled in, or the form finished in under 3 seconds), with the reason. They are kept, not dropped, so a real person is never lost. Check this tab now and then. |
 
 - Rows are matched to columns **by header name**, so you can reorder columns or
@@ -178,7 +192,8 @@ deployment** instead creates a new URL, which you would then have to put in
 - Text is capped at 500 characters per field, and values that start like a
   formula are stored as plain text.
 - The script rejects requests that have no name, email, phone, location or
-  designation, have an invalid email, lack consent, or exceed 20 KB.
+  designation, have an invalid email, lack consent, or exceed 20 KB. University
+  enquiries need institution, name, role, email, country, message and consent.
 - Failures are logged under **Executions** in the Apps Script editor. Visitors
   only see a generic error, and their answers stay in the form so they can retry.
 

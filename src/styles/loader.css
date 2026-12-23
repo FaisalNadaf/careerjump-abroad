@@ -1,9 +1,9 @@
 /* ================================================================
    Boot loader (index.html #loader)
    Self-contained: it renders before the app's tokens and styles load.
-   Shown only when JavaScript runs (html.js) and motion is welcome;
-   src/lib/loader.ts lifts it 3s after navigation start.
-   A CSS fallback hides it after 6s even if the app never boots.
+   Homepage only, once per tab session (html.intro, set in index.html), and
+   only when motion is welcome. src/lib/loader.ts lifts it 1.4s after
+   navigation start. A CSS fallback hides it after 4s if the app never boots.
    ================================================================ */
 .loader {
 	display: none;
@@ -14,7 +14,7 @@
 		overflow: hidden;
 	}
 
-	.js .loader {
+	.intro .loader {
 		--tw: clamp(120px, 24vw, 230px); /* jump trail width */
 		--th: calc(var(--tw) * 0.52); /* jump trail height */
 		--mark: clamp(56px, 6vw, 76px);
@@ -27,12 +27,12 @@
 		place-items: center;
 		background: #07122b;
 		color: #fff;
-		transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1) 0.1s;
-		animation: loader-fallback 0.5s ease 6s forwards;
+		transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+		animation: loader-fallback 0.5s ease 4s forwards;
 	}
 
 	/* Curved trailing edge, so the exit reads as a lifting curtain */
-	.js .loader::after {
+	.intro .loader::after {
 		content: "";
 		position: absolute;
 		top: 100%;
@@ -45,7 +45,7 @@
 	}
 
 	/* Soft brand glow that breathes behind the logo */
-	.js .loader::before {
+	.intro .loader::before {
 		content: "";
 		position: absolute;
 		inset: 0;
@@ -88,7 +88,7 @@
 		width: var(--tw);
 		height: var(--th);
 		overflow: visible;
-		animation: loader-fade-out 0.6s ease 1.7s forwards;
+		animation: loader-fade-out 0.3s ease 0.85s forwards;
 	}
 
 	.loader__trail-dots {
@@ -106,7 +106,7 @@
 		stroke-width: 12;
 		stroke-dasharray: 1;
 		stroke-dashoffset: 1;
-		animation: loader-draw 0.78s linear 0.15s forwards;
+		animation: loader-draw 0.39s linear 0.075s forwards;
 	}
 
 	.loader__mark {
@@ -116,7 +116,7 @@
 		width: var(--mark);
 		height: var(--mark);
 		transform-origin: 50% 100%;
-		animation: loader-jump 1.05s linear 0.15s both;
+		animation: loader-jump 0.525s linear 0.075s both;
 	}
 
 	.loader__mark img {
@@ -135,7 +135,7 @@
 		border: 1.5px solid rgb(97 152 255 / 0.8);
 		border-radius: 24%;
 		opacity: 0;
-		animation: loader-ripple 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.95s;
+		animation: loader-ripple 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.475s;
 	}
 
 	.loader__word {
@@ -149,7 +149,7 @@
 		width: auto;
 		height: 100%;
 		clip-path: inset(0 100% 0 0);
-		animation: loader-wipe 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.98s forwards;
+		animation: loader-wipe 0.375s cubic-bezier(0.22, 1, 0.36, 1) 0.49s forwards;
 	}
 
 	/* One light sweep across the letters once they are in */
@@ -162,7 +162,7 @@
 		background-position: 130% 0;
 		-webkit-mask: url("/brand/careerjump-wordmark-white.webp") center / 100% 100% no-repeat;
 		mask: url("/brand/careerjump-wordmark-white.webp") center / 100% 100% no-repeat;
-		animation: loader-sheen 1s ease-in-out 1.75s forwards;
+		animation: loader-sheen 0.5s ease-in-out 0.875s forwards;
 	}
 
 	/* ---------- Tagline ---------- */
@@ -187,7 +187,7 @@
 		height: 1px;
 		background: rgb(97 152 255 / 0.8);
 		transform: scaleX(0);
-		animation: loader-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.3s forwards;
+		animation: loader-grow 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
 	}
 
 	.loader__tag::before {
@@ -201,15 +201,15 @@
 	.loader__tag span {
 		display: inline-block;
 		opacity: 0;
-		animation: loader-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
+		animation: loader-rise 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.675s forwards;
 	}
 
 	.loader__tag span:nth-of-type(2) {
-		animation-delay: 1.45s;
+		animation-delay: 0.725s;
 	}
 
 	.loader__tag span:nth-of-type(3) {
-		animation-delay: 1.55s;
+		animation-delay: 0.775s;
 		margin-right: -0.32em; /* cancel trailing letter-spacing so the line is centred */
 	}
 

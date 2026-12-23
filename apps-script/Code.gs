@@ -13,11 +13,13 @@ const CONFIG = {
   SHEET_NAME: "Waitlist",
   /** Submissions that look automated land here instead of being discarded. */
   FLAGGED_SHEET_NAME: "Waitlist (flagged)",
+  /** Enquiries from the For Universities and Contact pages. */
+  PARTNER_SHEET_NAME: "University Enquiries",
   /** A human can't finish the 3-step form faster than this. */
   MIN_ELAPSED_MS: 3000,
   MAX_FIELD_LENGTH: 500,
   MAX_BODY_BYTES: 20000,
-  VERSION: "2026-11-08",
+  VERSION: "2026-12-23",
 };
 
 /** [payload key, column header]. Rows are written by header, so columns can be reordered or added. */
@@ -44,6 +46,7 @@ const COLUMNS = [
   ["funding", "Funding"],
   ["consent", "Consent"],
   ["consent_text", "Consent Text"],
+  ["share_consent", "Consent to Share with University"],
   ["submission_id", "Submission ID"],
   ["submitted_at", "Submitted At (Browser)"],
   ["page_url", "Page URL"],
@@ -56,7 +59,24 @@ const FLAGGED_COLUMNS = COLUMNS.concat([
   ["hp", "Decoy Field"],
 ]);
 
+const PARTNER_COLUMNS = [
+  ["received_at", "Received At"],
+  ["institution", "Institution"],
+  ["name", "Name"],
+  ["role", "Role"],
+  ["email", "Email"],
+  ["country", "Country"],
+  ["programme", "Programme of Interest"],
+  ["message", "Message"],
+  ["consent", "Consent"],
+  ["flag_reason", "Flag Reason"],
+  ["submission_id", "Submission ID"],
+  ["submitted_at", "Submitted At (Browser)"],
+  ["page_url", "Page URL"],
+];
+
 const REQUIRED_FIELDS = ["name", "email", "phone", "location", "designation"];
+const PARTNER_REQUIRED_FIELDS = ["institution", "name", "role", "email", "country", "message"];
 const EMAIL_RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[A-Za-z]{2,}$/;
 const SUBMISSION_ID_RE = /^[A-Za-z0-9-]{8,64}$/;
 
@@ -97,6 +117,12 @@ function doPost(e) {
     }
 
     const flag = flagReason_(data);
+    if (isPartner_(data)) {
+      const partnerSheet = ensureSheet_(ss, CONFIG.PARTNER_SHEET_NAME, PARTNER_COLUMNS);
+      const enquiry = Object.assign({}, data, { received_at: new Date(), flag_reason: flag });
+      appendRecord_(partnerSheet, enquiry, PARTNER_COLUMNS);
+      return json_({ result: "success" });
+    }
     const sheet = flag
       ? ensureSheet_(ss, CONFIG.FLAGGED_SHEET_NAME, FLAGGED_COLUMNS)
       : ensureSheet_(ss, CONFIG.SHEET_NAME, COLUMNS);
@@ -128,6 +154,7 @@ function setup() {
   [
     [CONFIG.SHEET_NAME, COLUMNS],
     [CONFIG.FLAGGED_SHEET_NAME, FLAGGED_COLUMNS],
+    [CONFIG.PARTNER_SHEET_NAME, PARTNER_COLUMNS],
   ].forEach(([name, columns]) => {
     const sheet = ensureSheet_(ss, name, columns);
     sheet.getRange(1, 1, 1, sheet.getLastColumn()).setFontWeight("bold").setBackground("#e8eef7");
@@ -167,9 +194,15 @@ function testSubmission() {
 /* Helpers                                                             */
 /* ------------------------------------------------------------------ */
 
+/** University enquiries carry form: "partner"; everything else is a waitlist registration. */
+function isPartner_(data) {
+  return data.form === "partner";
+}
+
 /** Returns an error message for the visitor, or "" when the payload is acceptable. */
 function validate_(data) {
-  const missing = REQUIRED_FIELDS.filter(
+  const required = isPartner_(data) ? PARTNER_REQUIRED_FIELDS : REQUIRED_FIELDS;
+  const missing = required.filter(
     (key) => typeof data[key] !== "string" || !data[key].trim(),
   );
   if (missing.length) return `Missing required fields: ${missing.join(", ")}.`;
@@ -219,7 +252,7 @@ function appendRecord_(sheet, record, columns) {
 
 /** True when a submission with this id is already in either tab. */
 function alreadyStored_(ss, submissionId) {
-  return [CONFIG.SHEET_NAME, CONFIG.FLAGGED_SHEET_NAME].some((name) => {
+  return [CONFIG.SHEET_NAME, CONFIG.FLAGGED_SHEET_NAME, CONFIG.PARTNER_SHEET_NAME].some((name) => {
     const sheet = ss.getSheetByName(name);
     if (!sheet || sheet.getLastRow() < 2) return false;
     const column = headerRow_(sheet).indexOf("Submission ID") + 1;

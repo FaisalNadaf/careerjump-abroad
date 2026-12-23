@@ -1,29 +1,31 @@
-import { Benefits } from "./components/Benefits";
-import { Destinations } from "./components/Destinations";
-import { FinalCta } from "./components/FinalCta";
+import type { ComponentType } from "react";
 import { Footer } from "./components/Footer";
-import { Hero } from "./components/Hero";
 import { Navbar } from "./components/Navbar";
-import { Programmes } from "./components/Programmes";
 import { WaitlistProvider } from "./components/waitlist/WaitlistContext";
-import { WaitlistSection } from "./components/waitlist/WaitlistSection";
+import type { Route } from "./routes";
 
-export default function App() {
+export interface PageProps {
+	route: Route;
+}
+
+type PageModule = { default: ComponentType<PageProps> };
+
+const PAGES = import.meta.glob<PageModule>("./pages/*.tsx");
+
+/** Each page is its own chunk; load it before the first render so hydration matches. */
+export const loadPage = async (route: Route) => (await PAGES[`./pages/${route.page}.tsx`]()).default;
+
+export default function App({ route, Page }: PageProps & { Page: ComponentType<PageProps> }) {
 	return (
 		<WaitlistProvider>
 			<a className="skip-link" href="#main">
 				Skip to main content
 			</a>
-			<Navbar />
+			<Navbar path={route.path} />
 			<main id="main" tabIndex={-1}>
-				<Hero />
-				<Destinations />
-				<WaitlistSection />
-				<Benefits />
-				<Programmes />
-				<FinalCta />
+				<Page route={route} />
 			</main>
-			<Footer />
+			<Footer cta={route.path !== "/" && route.page !== "JoinWaitlist"} />
 		</WaitlistProvider>
 	);
 }

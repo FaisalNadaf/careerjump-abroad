@@ -73,3 +73,99 @@
 		font-size: var(--fs-sm);
 	}
 }
+
+/* ---------- Links ---------- */
+.nav__links {
+	display: flex;
+	gap: clamp(2px, 0.8vw, 12px);
+	margin-left: auto;
+}
+
+.nav__link {
+	display: block;
+	padding: 10px 12px;
+	border-radius: var(--radius-xs);
+	color: var(--navy-900);
+	font-size: var(--fs-body-sm);
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.nav--overlay .nav__link,
+.nav--overlay .nav__toggle {
+	color: var(--white);
+}
+
+.nav__link:hover,
+.nav__link[aria-current],
+.nav__link[data-section] {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 7px;
+}
+
+.nav--overlay :focus-visible {
+	outline-color: var(--white);
+}
+
+.nav__toggle {
+	display: none;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border-radius: var(--radius-xs);
+	color: var(--navy-900);
+}
+
+@media (max-width: 1023px) {
+	.nav__toggle {
+		display: grid;
+	}
+
+	.nav__cta {
+		margin-left: auto;
+	}
+
+	/* Panel below the bar; display:none keeps closed links out of the tab order. */
+	.nav__links {
+		display: none;
+		position: absolute;
+		inset: 100% 0 auto;
+		max-height: calc(100vh - var(--nav-h));
+		max-height: calc(100dvh - var(--nav-h));
+		overflow-y: auto;
+		margin: 0;
+		padding: 8px var(--gutter) 20px;
+		border-top: 1px solid var(--line);
+		background: var(--white);
+		box-shadow: var(--shadow-lg);
+	}
+
+	.nav.is-open .nav__links {
+		display: block;
+	}
+
+	.nav__link {
+		padding: 14px 4px;
+		font-size: var(--fs-md);
+	}
+}
+
+@media (max-width: 419px) {
+	.nav__inner {
+		gap: 8px;
+	}
+
+	.nav__cta .btn__icon {
+		display: none;
+	}
+
+	.nav .nav__cta {
+		padding-inline: 14px;
+	}
+
+	.nav__logo img {
+		height: 26px;
+	}
+}

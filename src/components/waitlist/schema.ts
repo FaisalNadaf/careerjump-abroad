@@ -33,6 +33,8 @@ export interface WaitlistValues {
 	startTimeline: string;
 	funding: string;
 	consent: boolean;
+	/** Optional: share details with a partner university when applying. */
+	shareConsent: boolean;
 }
 
 /** Validation unit. "phone" covers phoneCountry + phoneNumber. */
@@ -63,10 +65,14 @@ export const INITIAL_VALUES: WaitlistValues = {
 	startTimeline: "",
 	funding: "",
 	consent: false,
+	shareConsent: false,
 };
 
 export const CONSENT_LABEL =
-	"I consent to receive CareerJump Waitlist updates regarding Programme Information.";
+	"I agree to CareerJump contacting me by email, phone and WhatsApp about the waitlist and programmes, and to the Privacy Policy.";
+
+export const SHARE_CONSENT_LABEL =
+	"I agree to my details being shared with a partner university when I choose to apply.";
 
 /* ------------------------------------------------------------------ */
 /* Field configuration                                                 */
@@ -82,7 +88,7 @@ interface BaseField {
 
 export interface TextFieldConfig extends BaseField {
 	kind: "text" | "email";
-	name: Exclude<FieldName, "phone" | "consent">;
+	name: Exclude<FieldName, "phone" | "consent" | "shareConsent">;
 	placeholder: string;
 	autoComplete: string;
 	maxLength: number;
@@ -90,7 +96,7 @@ export interface TextFieldConfig extends BaseField {
 
 export interface SelectFieldConfig extends BaseField {
 	kind: "select";
-	name: Exclude<FieldName, "phone" | "consent">;
+	name: Exclude<FieldName, "phone" | "consent" | "shareConsent">;
 	options: readonly string[];
 	/** Optional free-text field revealed when "Other" is chosen. */
 	otherField?: "industryOther" | "programmeOther" | "regionOther";
@@ -104,7 +110,7 @@ export interface PhoneFieldConfig extends BaseField {
 
 export interface CheckboxFieldConfig extends BaseField {
 	kind: "checkbox";
-	name: "consent";
+	name: "consent" | "shareConsent";
 }
 
 export type FieldConfig =
@@ -213,10 +219,10 @@ export const STEPS: StepConfig[] = [
 			{
 				kind: "select",
 				name: "programme",
-				label: "Preferred Programme or Subject",
+				label: "Preferred Programme Area",
 				options: PROGRAMME_OPTIONS,
 				otherField: "programmeOther",
-				otherLabel: "Programme or subject you’re interested in",
+				otherLabel: "Subject you’re interested in",
 				full: true,
 			},
 			{
@@ -264,6 +270,12 @@ export const STEPS: StepConfig[] = [
 				name: "consent",
 				label: CONSENT_LABEL,
 				required: true,
+				full: true,
+			},
+			{
+				kind: "checkbox",
+				name: "shareConsent",
+				label: SHARE_CONSENT_LABEL,
 				full: true,
 			},
 		],
@@ -366,7 +378,7 @@ export function validateField(name: FieldName, values: WaitlistValues): string |
 		case "consent":
 			return values.consent
 				? undefined
-				: "Please tick this box to receive waitlist updates. It’s required to join.";
+				: "Please tick this box so we can contact you. It’s required to join.";
 		case "industryOther":
 		case "programmeOther":
 		case "regionOther":
@@ -454,7 +466,9 @@ export function buildPayload(
 		timeline: values.startTimeline,
 		funding: values.funding,
 		consent: "Yes",
-		consent_text: CONSENT_LABEL,
+		// The optional answer is repeated here so older deployments of Code.gs keep it too.
+		consent_text: `${CONSENT_LABEL} [Optional sharing consent: ${values.shareConsent ? "Yes" : "No"}]`,
+		share_consent: values.shareConsent ? "Yes" : "No",
 		hp: signals.honeypot,
 		elapsed_ms: signals.startedAt ? Date.now() - signals.startedAt : 0,
 	};

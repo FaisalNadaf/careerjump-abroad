@@ -7,3 +7,5 @@ dist
 *.log
 .DS_Store
 .img-previews
+# Full-quality source videos (the site ships compressed copies)
+media-originals

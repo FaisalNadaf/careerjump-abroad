@@ -333,7 +333,7 @@ export function Destinations() {
 			<div className="container">
 				<div className="section-head section-head--single" data-reveal>
 					<h2 id="destinations-title" className="section-title">
-						Explore Executive Education from <em>Top Universities</em> Worldwide
+						Where Would You Like to <em>Learn From?</em>
 					</h2>
 				</div>
 			</div>
