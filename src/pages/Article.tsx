@@ -1,8 +1,6 @@
 import type { ComponentType } from "react";
 import type { PageProps } from "../App";
-import { LinkButton } from "../components/LinkButton";
 import { PageHero, Prose } from "../components/Page";
-import { waitlistUrl } from "../components/waitlist/WaitlistContext";
 import { asset } from "../config";
 import { ARTICLES } from "../data/articles";
 import DegreeOrCertificate from "./articles/foreign-degree-or-executive-certificate";
@@ -29,13 +27,6 @@ export default function Article({ route }: PageProps) {
 					By CareerJump. Updated <time dateTime={article.date}>{formatDate(article.date)}</time>
 				</p>
 				<Body />
-				<aside className="prose__cta" aria-label="Join the waitlist">
-					<p>
-						CareerJump is building live online executive programmes with international universities. Join
-						the waitlist to hear when they are announced.
-					</p>
-					<LinkButton href={waitlistUrl()}>Join the waitlist</LinkButton>
-				</aside>
 				<h2>More guides</h2>
 				<ul>
 					{ARTICLES.filter((a) => a.id !== article.id).map((a) => (

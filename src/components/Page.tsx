@@ -3,6 +3,7 @@ import { asset } from "../config";
 import { useReveal } from "../hooks/useReveal";
 import { cx } from "../lib/cx";
 import { ROUTES, type Route } from "../routes";
+import { Check } from "./Icon";
 import { Photo, type PhotoName } from "./Photo";
 
 /** Photo header for every page except Home, with breadcrumbs. Its height is the same everywhere (--hero-h). */
@@ -54,20 +55,16 @@ export function PageHero({
 	);
 }
 
-/** A titled page section. `tone` changes the background. */
+/** A titled page section. The `tone` class gives it the next colour in the white, beige sequence. */
 export function Section({
 	id,
 	title,
 	intro,
-	tint,
-	dark,
 	children,
 }: {
 	id: string;
 	title: ReactNode;
 	intro?: ReactNode;
-	tint?: boolean;
-	dark?: boolean;
 	children: ReactNode;
 }) {
 	const ref = useReveal<HTMLElement>();
@@ -75,7 +72,7 @@ export function Section({
 		<section
 			id={id}
 			ref={ref}
-			className={cx("section block", tint && "block--tint", dark && "block--dark")}
+			className="section tone block"
 			aria-labelledby={`${id}-title`}>
 			<div className="container">
 				<div className="block__head" data-reveal>
@@ -137,19 +134,37 @@ export const MediaCards = ({
 	</ul>
 );
 
-/** Text beside a photo shown at its own proportions. */
+/** Ruled list for the text side of a Feature. It stretches to the height of the photo, so use a
+    larger size for fewer items: "xl" for two, "lg" for three, "md" for more. */
+export const Points = ({ items, size = "md" }: { items: string[]; size?: "md" | "lg" | "xl" }) => (
+	<ul className={cx("points", size !== "md" && `points--${size}`)}>
+		{items.map((i) => (
+			<li key={i}>
+				<span className="points__tick" aria-hidden="true">
+					<Check />
+				</span>
+				{i}
+			</li>
+		))}
+	</ul>
+);
+
+/** Text beside a photo. The photo keeps its own proportions, and is cropped only when the text is
+    taller. Set `keepRatio` when the text can change height, so the photo does not move with it. */
 export const Feature = ({
 	photo,
 	flip,
+	keepRatio,
 	caption,
 	children,
 }: {
 	photo: PhotoName;
 	flip?: boolean;
+	keepRatio?: boolean;
 	caption?: string;
 	children: ReactNode;
 }) => (
-	<div className={cx("feature", flip && "feature--flip")}>
+	<div className={cx("feature", flip && "feature--flip", keepRatio && "feature--keep")}>
 		<figure className="feature__media" data-reveal>
 			<Photo name={photo} sizes="(min-width: 1240px) 640px, (min-width: 900px) 52vw, 100vw" />
 			{caption && <figcaption>{caption}</figcaption>}

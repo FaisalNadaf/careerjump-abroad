@@ -1,11 +1,10 @@
 import type { PageProps } from "../App";
-import { EnquiryForm } from "../components/EnquiryForm";
 import { ArrowUpRight, Building, Chat, Clock, Linkedin, Mail, Phone, Pin } from "../components/Icon";
 import { LinkButton } from "../components/LinkButton";
 import { PageHero, Section } from "../components/Page";
 import { Photo } from "../components/Photo";
 import { waitlistUrl } from "../components/waitlist/WaitlistContext";
-import { CONTACT_EMAIL } from "../config";
+import { CONTACT_EMAIL, asset } from "../config";
 import { COMPANY, OPENING_HOURS, REGISTERED_ADDRESS } from "../data/company";
 
 const mapUrl = (address: string) =>
@@ -53,7 +52,7 @@ export default function Contact({ route }: PageProps) {
 						<Photo name="learner-headphones-laptop" alt="" sizes="(min-width: 900px) 600px, 100vw" />
 						<div>
 							<h3>I want to learn</h3>
-							<p>Tell us your subject, country and budget. We will contact you when programmes are announced.</p>
+							<p>The waitlist form takes about two minutes and asks about your subject, country and budget.</p>
 							<LinkButton href={waitlistUrl()}>Join the waitlist</LinkButton>
 						</div>
 					</div>
@@ -62,13 +61,10 @@ export default function Contact({ route }: PageProps) {
 						<div>
 							<h3>I represent a university</h3>
 							<p>Ask about a pilot, a co-branded programme or a wider partnership.</p>
-							<LinkButton href="#enquiry">Send an enquiry</LinkButton>
+							<LinkButton href={asset("for-universities/#enquiry")}>Send an enquiry</LinkButton>
 						</div>
 					</div>
 				</div>
-			</Section>
-			<Section id="enquiry" title="University enquiry" intro="Tell us about your institution and what you would like to discuss." tint>
-				<EnquiryForm />
 			</Section>
 			<Section id="offices" title="Visit us">
 				<div className="visit">

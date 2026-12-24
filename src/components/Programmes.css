@@ -217,7 +217,7 @@
 }
 
 .px__row:hover {
-	background: var(--surface-sunken);
+	background: rgb(var(--navy-900-rgb) / 0.03);
 }
 
 .px__row.is-active {

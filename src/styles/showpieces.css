@@ -125,57 +125,6 @@
 	text-wrap: balance;
 }
 
-/* ---------- Focus areas: one centred run of large type ---------- */
-.focus {
-	max-width: 1060px;
-	margin: clamp(48px, 6vw, 88px) auto 0;
-	text-align: center;
-}
-
-.focus h3 {
-	margin-bottom: 18px;
-	color: var(--ink-soft);
-	font-weight: 600;
-}
-
-.focus ul {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: center;
-	gap: 14px clamp(20px, 2.6vw, 40px);
-	font-family: var(--font-display);
-	font-size: clamp(1.5rem, 1rem + 2vw, 2.7rem);
-	line-height: 1.15;
-	letter-spacing: var(--ls-title);
-}
-
-.focus li {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.5em;
-}
-
-.focus li:nth-child(even) {
-	color: var(--blue-700);
-}
-
-.focus picture {
-	flex: none;
-	width: 2.5em;
-	height: 1.15em;
-	overflow: hidden;
-	border-radius: var(--radius-pill);
-}
-
-.focus img {
-	display: block;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	object-position: 50% 30%;
-}
-
 /* ---------- Group record: photo scoreboard, awards over its edge, names below ---------- */
 .record {
 	margin-top: clamp(40px, 6vw, 80px);
@@ -316,7 +265,7 @@
 	font-weight: 600;
 }
 
-/* Cells grow to close every row, so no gaps are left whatever the count. */
+/* Up to four logos a row. Cells grow to close every row, so no gaps are left whatever the count. */
 .record__names ul {
 	display: flex;
 	flex-wrap: wrap;
@@ -324,15 +273,32 @@
 }
 
 .record__names li {
-	flex: 1 1 auto;
-	min-width: 118px;
-	padding: 20px 22px;
+	display: flex;
+	flex: 1 1 22%;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 84px;
+	padding: 14px;
 	border: 1px solid var(--line-strong);
 	border-radius: var(--radius-sm);
-	font-family: var(--font-display);
-	font-size: var(--fs-title-2);
+	background: var(--white);
+	font-weight: 600;
 	line-height: 1.2;
-	text-align: center;
+}
+
+/* Six logos sit three and three. */
+@media (min-width: 600px) {
+	.record__names li:first-child:nth-last-child(6),
+	.record__names li:first-child:nth-last-child(6) ~ li {
+		flex-basis: 30%;
+	}
+}
+
+@media (max-width: 1099px) {
+	.record__names {
+		grid-template-columns: minmax(0, 1fr);
+	}
 }
 
 @media (max-width: 899px) {
@@ -348,21 +314,37 @@
 		margin-bottom: 0;
 	}
 
-	.record__awards,
-	.record__names {
+	.record__awards {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
 	.record__awards {
 		margin-inline: 14px;
 	}
+}
 
+/* Two a row on phones. */
+@media (max-width: 599px) {
 	.record__names li {
-		padding: 14px 16px;
+		flex-basis: 40%;
 	}
 }
 
-/* ---------- Countries: routes on a dotted map ---------- */
+/* ---------- Countries: raised out of a world map, with routes from India ---------- */
+.reachmap {
+	/* Warm light for the routes: it stands out on navy, on blue and on white. */
+	--light: #ffbe3d;
+	--light-pale: #fff0c9;
+	--stroke: 2.8px;
+	position: relative;
+	overflow: hidden;
+	padding: clamp(20px, 3vw, 44px);
+	border-radius: var(--radius-frame);
+	background: radial-gradient(70% 80% at 55% 35%, var(--navy-800), var(--navy-950) 78%);
+	box-shadow: var(--shadow-lg);
+	color: var(--white);
+}
+
 .reachmap__map {
 	position: relative;
 }
@@ -374,42 +356,107 @@
 	height: auto;
 }
 
+.reachmap__map .reachmap__raised,
 .reachmap__map svg {
 	position: absolute;
 	inset: 0;
+}
+
+/* Lifted by the depth of its drawn edge, so the edge meets the hole in the map below. */
+.reachmap__map .reachmap__raised {
+	transform: translateY(-0.76%);
+}
+
+.reachmap__map svg {
 	overflow: visible;
 }
 
-.reachmap__route {
+.reachmap__map img,
+.reachmap__map svg {
+	/* Separate layers, so moving light never repaints the detailed map below it. */
+	will-change: transform;
+}
+
+.reachmap__trip path,
+.reachmap__leader {
 	fill: none;
-	stroke: var(--blue-400);
-	stroke-width: 1.6;
 	stroke-linecap: round;
+}
+
+.reachmap__route,
+.reachmap__glow,
+.reachmap__casing {
 	stroke-dasharray: 1;
 }
 
-.reachmap__pin circle,
-.reachmap__home circle {
+.reachmap__route {
+	stroke-width: var(--stroke);
+}
+
+.reachmap__from {
+	stop-color: var(--light-pale);
+}
+
+.reachmap__to {
+	stop-color: var(--light);
+}
+
+.reachmap__glow {
+	stroke: var(--light);
+	stroke-opacity: 0.22;
+	stroke-width: calc(var(--stroke) * 3.4);
+}
+
+/* A dark edge keeps the routes apart from the land and from each other. */
+.reachmap__casing {
+	stroke: rgb(var(--navy-950-rgb) / 0.6);
+	stroke-width: calc(var(--stroke) * 2.1);
+}
+
+/* The travelling light is only for motion (see below). */
+.reachmap__trail,
+.reachmap__spark,
+.reachmap__ring,
+.reachmap__pulse {
+	display: none;
+}
+
+.reachmap__leader {
+	stroke: var(--white);
+	stroke-width: 1.2;
+}
+
+.reachmap__dot {
 	fill: var(--white);
+	stroke: var(--light);
+	stroke-width: 3;
+}
+
+.reachmap__home circle {
+	fill: var(--blue-600);
+	stroke: var(--white);
+	stroke-width: 2.5;
 }
 
 .reachmap__home .reachmap__halo {
-	fill: var(--blue-600);
-	fill-opacity: 0.7;
+	fill: rgb(var(--blue-600-rgb) / 0.28);
+	stroke: var(--blue-600);
+	stroke-width: 1.5;
 }
 
 .reachmap text {
 	fill: var(--white);
 	stroke: var(--navy-950);
 	stroke-width: 4;
+	stroke-linejoin: round;
 	paint-order: stroke;
 	font-family: var(--font-sans);
-	font-size: 12.5px;
+	font-size: 15px;
 	font-weight: 600;
 }
 
 .reachmap__home text {
-	font-size: 15px;
+	font-size: 20px;
 }
 
 .reachmap__list {
@@ -431,107 +478,276 @@
 	color: var(--blue-400);
 }
 
-@media (max-width: 899px) {
-	.reachmap__map {
-		margin-inline: -12px;
+/* The map carries the names; the list stays for screen readers. */
+@media (min-width: 900px) {
+	.reachmap__list {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+}
+
+@media (min-width: 900px) and (max-width: 1199px) {
+	.reachmap text {
+		font-size: 18px;
 	}
 
-	.reachmap text {
+	.reachmap__home text {
+		font-size: 23px;
+	}
+
+	.reachmap {
+		--stroke: 3.4px;
+	}
+}
+
+@media (max-width: 899px) {
+	.reachmap {
+		--stroke: 5.5px;
+		padding: 24px 0 28px;
+	}
+
+	.reachmap__list {
+		padding-inline: 16px;
+	}
+
+	.reachmap__name {
 		display: none;
 	}
 
-	.reachmap__pin circle {
-		r: 9px;
+	.reachmap__home text {
+		font-size: 44px;
+		stroke-width: 9;
 	}
 
-	.reachmap__route {
-		stroke-width: 3;
+	.reachmap__dot {
+		r: 8px;
+		stroke-width: 5;
 	}
 }
 
-/* ---------- Developing a market: rising steps ---------- */
-.stairs {
-	display: grid;
-	grid-template-columns: repeat(5, minmax(0, 1fr));
-	align-items: end;
-	gap: 6px;
-}
-
-.stairs li {
-	min-height: 190px;
-	padding: 20px clamp(14px, 1.6vw, 24px);
-	border-top: 4px solid var(--blue-400);
-	border-radius: 6px 6px 0 0;
-	background: linear-gradient(var(--navy-700), rgb(var(--navy-950-rgb) / 0));
-}
-
-.stairs li:nth-child(2) {
-	min-height: 236px;
-}
-
-.stairs li:nth-child(3) {
-	min-height: 282px;
-}
-
-.stairs li:nth-child(4) {
-	min-height: 328px;
-}
-
-.stairs li:nth-child(5) {
-	min-height: 374px;
-	border-color: var(--white);
-	background: linear-gradient(var(--blue-600), rgb(var(--navy-950-rgb) / 0));
-}
-
-.stairs span {
-	display: block;
-	margin-bottom: 10px;
-	font-family: var(--font-display);
-	font-size: var(--fs-display-3);
-	line-height: 1;
-}
-
-.stairs p {
-	color: var(--on-dark);
-	line-height: 1.5;
-}
-
-@media (max-width: 899px) {
-	.stairs {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 10px;
+/* Each route is drawn behind a bright leading light, then its country is marked and named. After that,
+   lights keep travelling along the routes until the map leaves the screen. */
+@media (prefers-reduced-motion: no-preference) {
+	.reachmap__map {
+		--draw: 1.4s;
+		--cycle: 6.4s;
 	}
 
-	.stairs li:nth-child(n) {
-		display: flex;
-		align-items: center;
-		gap: 18px;
-		min-height: 0;
-		border-top: 0;
-		border-left: 4px solid var(--blue-400);
-		border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-		background: linear-gradient(90deg, var(--navy-700), rgb(var(--navy-950-rgb) / 0));
+	.reachmap__trip,
+	.reachmap__pin {
+		--start: calc(0.5s + var(--n, 0) * 0.26s);
+		--loop: calc(4.4s + var(--n, 0) * 0.55s);
 	}
 
-	.stairs li:nth-child(2) {
-		margin-left: 10px;
+	.reachmap__trip:nth-child(2),
+	.reachmap__pin:nth-child(2) {
+		--n: 1;
 	}
 
-	.stairs li:nth-child(3) {
-		margin-left: 20px;
+	.reachmap__trip:nth-child(3),
+	.reachmap__pin:nth-child(3) {
+		--n: 2;
 	}
 
-	.stairs li:nth-child(4) {
-		margin-left: 30px;
+	.reachmap__trip:nth-child(4),
+	.reachmap__pin:nth-child(4) {
+		--n: 3;
 	}
 
-	.stairs li:nth-child(5) {
-		margin-left: 40px;
+	.reachmap__trip:nth-child(5),
+	.reachmap__pin:nth-child(5) {
+		--n: 4;
 	}
 
-	.stairs span {
-		min-width: 0.7em;
-		margin: 0;
+	.reachmap__trip:nth-child(6),
+	.reachmap__pin:nth-child(6) {
+		--n: 5;
+	}
+
+	.reachmap__trip:nth-child(7),
+	.reachmap__pin:nth-child(7) {
+		--n: 6;
+	}
+
+	.reachmap__trip:nth-child(8),
+	.reachmap__pin:nth-child(8) {
+		--n: 7;
+	}
+
+	.reachmap__trail,
+	.reachmap__spark {
+		display: inline;
+		opacity: 0;
+		stroke: var(--white);
+		stroke-dasharray: var(--len) 3px;
+	}
+
+	.reachmap__trail {
+		--len: 0.16px;
+		stroke-opacity: 0.6;
+		stroke-width: calc(var(--stroke) * 1.25);
+	}
+
+	.reachmap__spark {
+		--len: 0.012px;
+		stroke-width: calc(var(--stroke) * 2.5);
+	}
+
+	.reachmap__ring,
+	.reachmap__pulse {
+		display: inline;
+		opacity: 0;
+		stroke: var(--light);
+		stroke-width: 2;
+	}
+
+	.reachmap__map .reachmap__ring,
+	.reachmap__map .reachmap__pulse {
+		fill: none;
+	}
+
+	.reachmap__map .reachmap__pulse {
+		stroke: var(--blue-400);
+	}
+
+	.reachmap__pin circle,
+	.reachmap__pulse {
+		transform-box: fill-box;
+		transform-origin: center;
+	}
+
+	/* Before the map is in view. */
+	.js .reachmap__map:not(.is-on) .reachmap__raised {
+		opacity: 0;
+		transform: none;
+	}
+
+	.js .reachmap__map:not(.is-on) .reachmap__trip,
+	.js .reachmap__map:not(.is-on) .reachmap__pin {
+		visibility: hidden;
+	}
+
+	.reachmap__raised {
+		transition:
+			opacity 0.6s ease,
+			transform 0.9s var(--ease-out);
+	}
+
+	.is-on .reachmap__casing,
+	.is-on .reachmap__glow,
+	.is-on .reachmap__route {
+		animation: reach-draw var(--draw) cubic-bezier(0.5, 0.05, 0.25, 1) var(--start) both;
+	}
+
+	.is-on .reachmap__trail,
+	.is-on .reachmap__spark {
+		animation:
+			reach-lead var(--draw) cubic-bezier(0.5, 0.05, 0.25, 1) var(--start),
+			reach-travel var(--cycle) linear var(--loop) infinite;
+	}
+
+	.is-on .reachmap__dot {
+		animation: reach-pop 0.55s var(--ease-out) calc(var(--start) + var(--draw) * 0.8) both;
+	}
+
+	.is-on .reachmap__name {
+		animation: reach-name 0.5s ease calc(var(--start) + var(--draw) * 0.85) both;
+	}
+
+	.is-on .reachmap__ring {
+		animation:
+			reach-ring 1.1s ease-out calc(var(--start) + var(--draw) * 0.85),
+			reach-arrive var(--cycle) ease-out var(--loop) infinite;
+	}
+
+	.is-on .reachmap__pulse {
+		animation: reach-ring 2.8s ease-out infinite;
+	}
+
+	@keyframes reach-draw {
+		from {
+			stroke-dashoffset: 1;
+		}
+		to {
+			stroke-dashoffset: 0;
+		}
+	}
+
+	@keyframes reach-lead {
+		from {
+			opacity: 1;
+			stroke-dashoffset: var(--len);
+		}
+		90% {
+			opacity: 1;
+		}
+		to {
+			opacity: 0;
+			stroke-dashoffset: calc(var(--len) - 1px);
+		}
+	}
+
+	/* The light takes 40% of the cycle to arrive; the rest is a pause. */
+	@keyframes reach-travel {
+		0% {
+			opacity: 0;
+			stroke-dashoffset: var(--len);
+		}
+		4%,
+		37% {
+			opacity: 1;
+		}
+		40%,
+		100% {
+			opacity: 0;
+			stroke-dashoffset: calc(var(--len) - 1px);
+		}
+	}
+
+	@keyframes reach-ring {
+		from {
+			opacity: 0.95;
+			transform: scale(0.8);
+		}
+		to {
+			opacity: 0;
+			transform: scale(3.4);
+		}
+	}
+
+	@keyframes reach-arrive {
+		0%,
+		38% {
+			opacity: 0;
+			transform: scale(0.8);
+		}
+		39% {
+			opacity: 0.95;
+		}
+		58%,
+		100% {
+			opacity: 0;
+			transform: scale(3.4);
+		}
+	}
+
+	@keyframes reach-pop {
+		from {
+			transform: scale(0);
+		}
+		60% {
+			transform: scale(1.6);
+		}
+	}
+
+	@keyframes reach-name {
+		from {
+			opacity: 0;
+		}
 	}
 }
 
@@ -833,7 +1049,7 @@
 		top: calc(var(--nav-h) + 8px);
 		z-index: 1;
 		/* Covers text passing between the photo and the menu bar. */
-		outline: 12px solid var(--surface);
+		outline: 12px solid var(--section-bg);
 		height: 30vh;
 		min-height: 180px;
 	}
@@ -1119,28 +1335,6 @@
 			}
 		}
 
-		.focus li {
-			animation: focus-in auto var(--ease-out) both;
-			animation-timeline: view();
-			animation-range: entry 0% cover 34%;
-		}
-
-		.focus li:nth-child(even) {
-			animation-name: focus-in-right;
-		}
-
-		@keyframes focus-in {
-			from {
-				transform: translateX(-70px);
-			}
-		}
-
-		@keyframes focus-in-right {
-			from {
-				transform: translateX(70px);
-			}
-		}
-
 		.record {
 			view-timeline: --record block;
 		}
@@ -1157,8 +1351,7 @@
 			animation-range: entry 0% cover 32%;
 		}
 
-		.record__awards li,
-		.stairs li {
+		.record__awards li {
 			animation: lift auto var(--ease-out) both;
 			animation-timeline: view();
 			animation-range: entry 0% entry 100%;
@@ -1173,42 +1366,6 @@
 		@keyframes lift {
 			from {
 				transform: translateY(70px);
-			}
-		}
-
-		.reachmap__map {
-			view-timeline: --map block;
-		}
-
-		.reachmap__route {
-			animation: draw auto linear both;
-			animation-timeline: --map;
-			animation-range: cover 28% cover 62%;
-		}
-
-		@keyframes draw {
-			from {
-				stroke-dashoffset: 1;
-			}
-			to {
-				stroke-dashoffset: 0;
-			}
-		}
-
-		.reachmap__pin circle {
-			transform-box: fill-box;
-			transform-origin: center;
-			animation: pop auto linear both;
-			animation-timeline: --map;
-			animation-range: cover 54% cover 66%;
-		}
-
-		@keyframes pop {
-			from {
-				transform: scale(0);
-			}
-			70% {
-				transform: scale(1.7);
 			}
 		}
 
@@ -1268,49 +1425,11 @@
 	}
 }
 
-/* ---------- Home: audience figures beside a photo ---------- */
-.audience,
 .pack {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
 	gap: clamp(28px, 5vw, 80px);
 	align-items: center;
-}
-
-.audience__photo {
-	align-self: stretch;
-	position: relative;
-	min-height: 340px;
-	overflow: hidden;
-	border-radius: var(--radius-lg);
-}
-
-.audience__photo img {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-}
-
-.audience__figures > div {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) auto;
-	align-items: baseline;
-	gap: 20px;
-	padding: 18px 0;
-	border-bottom: 1px solid var(--line-strong);
-}
-
-.audience__figures dd {
-	margin: 0;
-	font-family: var(--font-display);
-	font-size: var(--fs-display-3);
-	line-height: 1;
-}
-
-.audience .note {
-	margin-block: 16px 24px;
 }
 
 /* ---------- Waitlist breakdown (shown once real totals exist) ---------- */
@@ -1349,7 +1468,7 @@
 	width: 100%;
 	height: auto;
 	border-radius: var(--radius-sm);
-	box-shadow: 0 24px 60px rgb(0 0 0 / 0.45);
+	box-shadow: var(--shadow-lg);
 }
 
 .pack .ticks {
@@ -1358,17 +1477,12 @@
 
 .pack__size {
 	margin-top: 12px;
-	color: var(--on-dark-muted);
+	color: var(--ink-muted);
 	font-size: var(--fs-sm);
 }
 
 @media (max-width: 899px) {
-	.audience,
 	.pack {
 		grid-template-columns: minmax(0, 1fr);
-	}
-
-	.audience__photo {
-		min-height: 240px;
 	}
 }

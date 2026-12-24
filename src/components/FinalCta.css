@@ -1,6 +1,6 @@
 /* Final CTA: one screen tall, headline + paragraph + button over the dusk wing photo. */
 .final-cta {
-	padding: 0 var(--frame-gutter) clamp(40px, 5vw, 64px);
+	padding: clamp(40px, 5vw, 64px) var(--frame-gutter);
 }
 
 .final-cta__frame {

@@ -24,7 +24,7 @@ export default function JoinWaitlist({ route }: PageProps) {
 				title="Join the founding waitlist"
 				lead="Three short steps. Your answers tell us which subjects and destinations to prioritise with universities."
 			/>
-			<WaitlistSection />
+			<WaitlistSection title="Your goals, subject and destination" />
 		</>
 	);
 }

@@ -66,7 +66,6 @@ export const SOURCES: Source[] = [
 export const COMPARE: Array<[string, string, string]> = [
 	["Upfront cost", "Land, buildings and local staff", "None"],
 	["First learners", "A year or more of approvals", "About five months after set-up"],
-	["Faculty", "New hires in India", "Your existing faculty, teaching online"],
 	["Reach", "One city", "Professionals across India"],
 	["Risk", "Fixed costs, whatever the demand", "Income begins when learners enrol"],
 	["Leaving", "Hard to reverse", "Your decision after the pilot"],
@@ -88,7 +87,7 @@ export const STAGES: Array<{
 		photo: "reading-paperwork",
 		weeks: null,
 		careerjump: ["Marketing and enquiries", "Career counselling", "Application coordination"],
-		university: ["Sets the eligibility rules", "Approves marketing material", "Makes every admission decision"],
+		university: ["Designs the curriculum and sets the eligibility rules", "Approves marketing material", "Makes every admission decision"],
 	},
 	{
 		when: "Week 1",
@@ -104,7 +103,7 @@ export const STAGES: Array<{
 		photo: "taking-notes-video-class",
 		weeks: [2, 23],
 		careerjump: ["Class recordings and reminders", "Learner support", "Instalment follow-up"],
-		university: ["Three hours of live teaching a week", "Assessment and grading"],
+		university: ["Live online teaching", "Assessment and grading"],
 	},
 	{
 		when: "Week 24",
@@ -119,9 +118,9 @@ export const STAGES: Array<{
 export const START: Array<{ title: string; time?: string; text: string; photo: PhotoName }> = [
 	{ title: "Intro call", text: "Share your goals and questions. We can also walk through an illustrative revenue model.", photo: "video-call-office" },
 	{ title: "Due diligence", text: "We send company documents and answer your checks.", photo: "reviewing-documents" },
-	{ title: "Sign and set up", text: "Agree scope, data, brand use and terms. Choose one programme, then approve its curriculum and calendar.", photo: "signing-document" },
-	{ title: "Fill the pilot", time: "About five months", text: "We market the programme and counsel applicants. You admit the first 25 learners.", photo: "adviser-listening" },
-	{ title: "Teach", time: "24 weeks", text: "Your faculty teach live online for three hours a week. We look after everything around the class.", photo: "learner-raising-hand" },
+	{ title: "Sign and set up", text: "Agree scope, territory, data, brand use and terms. Choose one programme, then approve its curriculum and calendar.", photo: "signing-document" },
+	{ title: "Fill the pilot", time: "About five months", text: "We find and screen interested professionals. Your team reviews the applications.", photo: "adviser-listening" },
+	{ title: "Teach", time: "24 weeks", text: "The cohort begins. We help learners with practical questions and send you reports.", photo: "learner-raising-hand" },
 	{ title: "Review", time: "Your decision", text: "Look at the results against the targets, then expand, change the plan or stop.", photo: "finance-review-board" },
 ];
 
@@ -151,5 +150,27 @@ export const AWARDS = [
 	{ year: "2019", title: "5th of the 10 Best Web Development Start-ups in India", org: "Silicon India" },
 ];
 
-export const CLIENTS = ["Reliance", "Tata Sky", "Honda", "Cognizant", "Tech Mahindra", "Asian Paints", "Accenture"];
-export const ALUMNI_EMPLOYERS = ["IBM", "Oracle", "PayPal", "KPMG India", "JP Morgan Chase", "Capgemini"];
+/**
+ * Company logos in public/images/logos, from the Cubiccode and institute websites.
+ * `w` and `h` are display sizes, set so every logo carries a similar visual weight.
+ * `showName` prints the name beside a logo that is only a symbol.
+ */
+export type Organisation = { name: string; logo: string; w: number; h: number; showName?: boolean };
+
+export const CLIENTS: Organisation[] = [
+	{ name: "Reliance", logo: "reliance.webp", w: 64, h: 46 },
+	{ name: "Tata Sky", logo: "tata-sky.webp", w: 98, h: 34 },
+	{ name: "Honda", logo: "honda.webp", w: 55, h: 44 },
+	{ name: "Cognizant", logo: "cognizant.svg", w: 112, h: 20 },
+	{ name: "Tech Mahindra", logo: "tech-mahindra.svg", w: 106, h: 30 },
+	{ name: "Asian Paints", logo: "asian-paints.webp", w: 114, h: 21 },
+	{ name: "Accenture", logo: "accenture.svg", w: 109, h: 30 },
+];
+export const ALUMNI_EMPLOYERS: Organisation[] = [
+	{ name: "IBM", logo: "ibm.svg", w: 88, h: 33 },
+	{ name: "Oracle", logo: "oracle.svg", w: 123, h: 16 },
+	{ name: "PayPal", logo: "paypal.webp", w: 30, h: 30, showName: true },
+	{ name: "KPMG India", logo: "kpmg.svg", w: 88, h: 35 },
+	{ name: "JP Morgan Chase", logo: "jpmorganchase.svg", w: 134, h: 19 },
+	{ name: "Capgemini", logo: "capgemini.svg", w: 120, h: 28 },
+];

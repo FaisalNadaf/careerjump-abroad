@@ -58,9 +58,9 @@ export const ROUTES: Route[] = [
 		path: "/how-it-works/",
 		page: "HowItWorks",
 		name: "How It Works",
-		title: "How It Works for Professionals and Universities | CareerJump",
+		title: "How It Works for Working Professionals | CareerJump",
 		description:
-			"See each step from registering interest to receiving the university’s certificate, and how universities work with CareerJump from first call to review.",
+			"See each step from registering interest to receiving the university’s certificate, and who our executive programmes are for.",
 	},
 	{
 		path: "/about/",
@@ -68,7 +68,7 @@ export const ROUTES: Route[] = [
 		name: "About",
 		title: "About CareerJump and the Cubiccode Group",
 		description:
-			"CareerJump is run by Cubiccode Digital Media LLP, founded in 2016 in Belagavi, India. Meet the founders, the group companies and our values.",
+			"CareerJump is run by Cubiccode Digital Media LLP, founded in 2016 in Belagavi, India. Meet the founders and the group companies, and see our vision and aims.",
 	},
 	{
 		path: "/quality-and-compliance/",
@@ -101,7 +101,7 @@ export const ROUTES: Route[] = [
 		name: "Contact",
 		title: "Contact CareerJump | Professionals and Universities",
 		description:
-			"Speak to CareerJump by phone, WhatsApp or email, or send a university partnership enquiry. Offices in Belagavi, Karnataka, India.",
+			"Speak to CareerJump by phone, WhatsApp or email, find the right form, or visit our offices in Belagavi, Karnataka, India.",
 	},
 	{
 		path: "/join-the-waitlist/",

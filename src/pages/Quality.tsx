@@ -4,12 +4,6 @@ import { Photo } from "../components/Photo";
 import { CONTACT_EMAIL, asset } from "../config";
 import { COMPANY } from "../data/company";
 
-const DATA = [
-	{ title: "What we collect", text: "Contact details, work background and study preferences that you choose to give us." },
-	{ title: "Where it is stored", text: "In a private Google Sheet with access limited to our team." },
-	{ title: "Who it is shared with", text: "A partner university only when you choose to apply and have agreed to sharing." },
-];
-
 export default function Quality({ route }: PageProps) {
 	return (
 		<>
@@ -30,7 +24,7 @@ export default function Quality({ route }: PageProps) {
 					]}
 				/>
 			</Section>
-			<Section id="integrity" title="Academic integrity" tint>
+			<Section id="integrity" title="Academic integrity">
 				<Feature photo="lecturer-recording-lesson" flip>
 					<p className="feature__lead">Academic authority remains with the university.</p>
 					<p>
@@ -49,48 +43,24 @@ export default function Quality({ route }: PageProps) {
 						We use a university’s name, logo or programme content only with its written approval, and we change or
 						remove it when asked.
 					</p>
-					<p>Partner universities approve marketing material about their programmes before it is used.</p>
 				</Feature>
 			</Section>
-			<Section
-				id="data"
-				title="Data protection"
-				intro="We collect only what we need to respond to an enquiry and match people with suitable programmes." tint>
+			<Section id="data" title="Data protection">
 				<Feature photo="typing-on-laptop" flip>
-					<dl className="qa">
-						{DATA.map((d) => (
-							<div key={d.title}>
-								<dt>{d.title}</dt>
-								<dd>{d.text}</dd>
-							</div>
-						))}
-						<div>
-							<dt>Your choices</dt>
-							<dd>
-								You can ask to see, correct or delete your data at any time. See the{" "}
-								<a href={asset("privacy-policy/")}>Privacy Policy</a>.
-							</dd>
-						</div>
-					</dl>
-				</Feature>
-				<p className="note">
-					Our approach is guided by the EU and UK General Data Protection Regulation (GDPR) and India’s Digital
-					Personal Data Protection Act, 2023.
-				</p>
-			</Section>
-			<Section id="complaints" title="Complaints and refunds">
-				<Feature photo="counsellor-headset">
-					<p>
-						Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with “Complaint” in the subject line and
-						tell us what happened.
+					<p className="feature__lead">
+						We collect only what we need to respond to an enquiry and match people with suitable programmes.
 					</p>
 					<p>
-						Joining the waitlist is free, so there is nothing to refund today. Refund terms for each programme will be
-						published before anyone can enrol.
+						Our approach is guided by the EU and UK General Data Protection Regulation (GDPR) and India’s Digital
+						Personal Data Protection Act, 2023.
+					</p>
+					<p>
+						What we collect, where it is stored, who sees it and how to have it deleted are in the{" "}
+						<a href={asset("privacy-policy/")}>Privacy Policy</a>.
 					</p>
 				</Feature>
 			</Section>
-			<Section id="certification" title="Certification" tint>
+			<Section id="certification" title="Certification">
 				<div className="certificate">
 					<Photo name="iso-certificate" sizes="(min-width: 768px) 360px, 100vw" />
 					<div>
@@ -101,6 +71,18 @@ export default function Quality({ route }: PageProps) {
 						<Photo name="awards-wall" sizes="(min-width: 768px) 560px, 100vw" />
 					</div>
 				</div>
+			</Section>
+			<Section id="complaints" title="Complaints and refunds">
+				<Feature photo="counsellor-headset" flip>
+					<p className="feature__lead">
+						Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with “Complaint” in the subject line and
+						tell us what happened.
+					</p>
+					<p>
+						Joining the waitlist is free, so there is nothing to refund today. Refund terms for each programme will be
+						published before anyone can enrol.
+					</p>
+				</Feature>
 			</Section>
 		</>
 	);

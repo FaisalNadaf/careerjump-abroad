@@ -36,7 +36,11 @@ const FIELD_NAMES: FieldName[] = [
 ];
 
 /** Inline, multi-step waitlist form. Every "Join the Waitlist" CTA scrolls here. */
-export function WaitlistSection() {
+export function WaitlistSection({
+	title = "Join the Founding Waitlist for News of International Executive Programmes.",
+}: {
+	title?: string;
+}) {
 	const request = useWaitlistRequest();
 	const reducedMotion = usePrefersReducedMotion();
 	const behavior: ScrollBehavior = reducedMotion ? "auto" : "smooth";
@@ -353,14 +357,14 @@ export function WaitlistSection() {
 	const firstName = values.fullName.trim().split(/\s+/)[0] ?? "";
 
 	return (
-		<section id="waitlist" className="section waitlist" aria-labelledby="wl-title">
+		<section id="waitlist" className="section tone waitlist" aria-labelledby="wl-title">
 			<div className="container">
 				<div className="wl" ref={cardRef} data-step={succeeded ? "done" : step}>
 					<aside className="wl__aside">
 						<div className="wl__intro">
 							<p className="wl__eyebrow">Waitlist Form</p>
 							<h2 id="wl-title" className="wl__title">
-								Join the Founding Waitlist for News of International Executive Programmes.
+								{title}
 							</h2>
 							{selection && !succeeded && (
 								<p className="wl__selection">

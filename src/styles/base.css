@@ -148,6 +148,23 @@ main:focus {
 	padding-block: var(--section-y);
 }
 
+/* Section colours: white, beige, white, beige… on every page, counted automatically.
+   --section-bg is the section's own colour; --card-bg stands out against it. */
+.tone {
+	--section-bg: var(--white);
+	--card-bg: var(--ivory);
+	background-color: var(--section-bg);
+}
+
+.tone:nth-child(even of .tone) {
+	--section-bg: var(--ivory);
+	--card-bg: var(--white);
+	/* A fine line sharpens the edge between two sections. */
+	box-shadow:
+		inset 0 1px 0 rgb(var(--navy-900-rgb) / 0.06),
+		inset 0 -1px 0 rgb(var(--navy-900-rgb) / 0.06);
+}
+
 /* ---------- Typography ---------- */
 .eyebrow {
 	display: inline-flex;

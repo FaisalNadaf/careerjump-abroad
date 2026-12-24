@@ -2,11 +2,10 @@ import type { PageProps } from "../App";
 import { ResponsiveImage } from "../components/ResponsiveImage";
 import { Calendar, Clock, Globe } from "../components/Icon";
 import { LinkButton } from "../components/LinkButton";
-import { MediaCards, PageHero, Section } from "../components/Page";
+import { PageHero, Section } from "../components/Page";
 import { SubjectPanels } from "../components/SubjectPanels";
 import { waitlistUrl } from "../components/waitlist/WaitlistContext";
 import { asset } from "../config";
-import { AUDIENCES } from "../data/profile";
 import { PLANNED_PROGRAMMES } from "../data/partnership";
 import { PROGRAMMES } from "../data/programmes";
 
@@ -25,7 +24,7 @@ export default function ProgrammeAreas({ route }: PageProps) {
 			<Section
 				id="areas"
 				title="Choose an area to explore"
-				intro="These are areas of interest, not programmes on sale. We are proposing the eight programmes below to partner universities. Each one opens only when a university has approved the curriculum.">
+				intro="We are proposing the eight programmes below to partner universities. Each one opens only when a university has approved the curriculum.">
 				<dl className="format">
 					<div>
 						<dt>
@@ -64,11 +63,7 @@ export default function ProgrammeAreas({ route }: PageProps) {
 									<h3>
 										<a href={asset(`programme-areas/${p.id}/`)}>{p.title}</a>
 									</h3>
-									<ul className="ticks">
-										{p.topics.slice(0, 3).map((t) => (
-											<li key={t}>{t}</li>
-										))}
-									</ul>
+									<p>{p.short}</p>
 									{proposed.length > 0 && (
 										<div className="area__proposed">
 											<h4>{proposed.length > 1 ? "Programmes we propose" : "Programme we propose"}</h4>
@@ -89,18 +84,11 @@ export default function ProgrammeAreas({ route }: PageProps) {
 			<Section
 				id="subjects"
 				title="Subjects we want to bring you"
-				intro="We aim to work with universities that teach career-focused programmes in five disciplines."
-				tint>
+				intro="We aim to work with universities that teach career-focused programmes in these subjects.">
 				<SubjectPanels />
 				<p className="note">
 					Programmes are chosen according to university approval, academic suitability and demand.
 				</p>
-			</Section>
-			<Section
-				id="audience"
-				title="Who it is for"
-				intro="Professionals who want to upgrade their qualifications, build new capabilities and advance their careers.">
-				<MediaCards items={AUDIENCES} />
 			</Section>
 		</>
 	);

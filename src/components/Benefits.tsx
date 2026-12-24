@@ -64,7 +64,7 @@ export function Benefits() {
 	return (
 		<section
 			id="benefits"
-			className="section benefits"
+			className="section tone benefits"
 			aria-labelledby="benefits-title"
 			ref={sectionRef}>
 			<div className="benefits__panel">

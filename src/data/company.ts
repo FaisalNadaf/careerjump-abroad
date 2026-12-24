@@ -88,7 +88,7 @@ export const GROUP = [
 		short: "CareerJump",
 		logo: { file: "careerjump-mark.webp", w: 192, h: 192 },
 		focus: "International executive education",
-		text: "CareerJump connects experienced professionals with executive education from international universities. We find and support learners; the university teaches, decides on admission and awards the certificate. We are now establishing our first partnerships.",
+		text: "CareerJump is the group’s work with international universities, for professionals who are already building a career.",
 		href: "",
 	},
 	{
@@ -96,7 +96,7 @@ export const GROUP = [
 		short: "Cubiccode",
 		logo: { file: "cubiccode-mark.webp", w: 180, h: 192 },
 		focus: "Technology and digital solutions",
-		text: "Cubiccode is the technology company behind the group. It has designed and built digital products for businesses from Belagavi, Karnataka, since 2016.",
+		text: "Cubiccode is the technology company behind the group. It has designed and built digital products for businesses from Belagavi, Karnataka.",
 		href: "https://cubiccode.in/",
 	},
 	{

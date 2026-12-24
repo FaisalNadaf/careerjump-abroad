@@ -106,7 +106,7 @@ export function Programmes() {
 	return (
 		<section
 			id="programmes"
-			className="section programmes"
+			className="section tone programmes"
 			aria-labelledby="programmes-title"
 			ref={sectionRef}>
 			<div className="container">

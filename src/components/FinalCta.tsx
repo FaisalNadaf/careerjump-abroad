@@ -9,7 +9,7 @@ export function FinalCta() {
 	const sectionRef = useReveal<HTMLElement>();
 
 	return (
-		<section className="final-cta" aria-labelledby="final-cta-title" ref={sectionRef}>
+		<section className="final-cta tone" aria-labelledby="final-cta-title" ref={sectionRef}>
 			<div className="final-cta__frame" data-reveal>
 				<div className="final-cta__media" aria-hidden="true">
 					<ResponsiveImage

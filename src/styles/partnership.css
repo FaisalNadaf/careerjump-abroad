@@ -15,7 +15,7 @@
 	min-height: 220px;
 	padding: clamp(22px, 2.4vw, 34px);
 	border-radius: var(--radius-lg);
-	background: var(--ivory);
+	background: var(--card-bg);
 }
 
 .gain h3 {
@@ -339,7 +339,7 @@
 /* ---------- Audience: a photo that opens to full width ---------- */
 .reach {
 	overflow: clip;
-	background: var(--surface-sunken);
+	background: var(--white);
 }
 
 .reach__frame {
@@ -437,7 +437,8 @@
 	overflow: hidden;
 	border-radius: var(--radius-frame);
 	background: var(--white);
-	box-shadow: 0 -14px 40px -12px rgb(var(--navy-950-rgb) / 0.55);
+	border: 1px solid var(--line);
+	box-shadow: 0 -12px 36px -16px rgb(var(--navy-950-rgb) / 0.3);
 	color: var(--ink);
 }
 
@@ -613,7 +614,8 @@
 	border: 2px solid var(--blue-600);
 	border-radius: 50%;
 	background: var(--blue-600);
-	box-shadow: 0 0 0 7px var(--surface), 0 0 0 9px rgb(var(--navy-950-rgb) / 0.08);
+	/* The ring matches the section behind it. */
+	box-shadow: 0 0 0 7px var(--section-bg), 0 0 0 9px rgb(var(--navy-950-rgb) / 0.08);
 	color: var(--white);
 	font-family: var(--font-display);
 	font-size: 1.5rem;
@@ -1094,7 +1096,6 @@
 				animation-timeline: view();
 				animation-range: entry 60% cover 48%;
 			}
-
 
 			.workforce__list .lit {
 				background-image: linear-gradient(90deg, var(--blue-600) 50%, var(--ink-muted) 50%);

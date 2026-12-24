@@ -1,18 +1,6 @@
-.benefits {
-	padding: 0 var(--frame-gutter);
-}
-
-/* Full-width frame, matching the hero and final CTA; content aligns to --edge. */
 .benefits__panel {
-	--panel-px: max(20px, calc(var(--edge) - var(--frame-gutter)));
-	position: relative;
-	overflow: hidden;
-	padding: clamp(40px, 5vw, 72px) var(--panel-px);
-	border-radius: var(--radius-frame);
-	/* soft natural light from the top-left — depth without tint */
-	background:
-		radial-gradient(70% 60% at 0% 0%, rgb(255 255 255 / 0.75), transparent 65%),
-		var(--ivory);
+	--panel-px: var(--edge);
+	padding-inline: var(--panel-px);
 }
 
 /* ================================================================

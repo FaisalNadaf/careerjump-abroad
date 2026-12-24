@@ -13,6 +13,9 @@ export interface Programme {
 	category: string;
 	image: { name: string; alt: string };
 	seoTitle: string;
+	/** One line for the card on the Programme Areas page. */
+	short: string;
+	/** Meta description of the area’s own page. */
 	summary: string;
 	intro: string;
 	suits: string[];
@@ -32,6 +35,7 @@ const RAW: Array<Omit<Programme, "number">> = [
 			alt: "Team reviewing a business dashboard on a large screen",
 		},
 		seoTitle: "AI Executive Education for Business Leaders",
+		short: "Where generative and agentic AI fit, how to judge a business case, and how to manage risk and change.",
 		summary:
 			"Executive education in AI for leaders: where generative and agentic AI fit, how to judge a business case, and how to manage risk and change.",
 		intro:
@@ -61,6 +65,7 @@ const RAW: Array<Omit<Programme, "number">> = [
 		category: "Data & Analytics",
 		image: { name: "analysts-discussing-charts", alt: "Analysts discussing trends on a chart" },
 		seoTitle: "Data Analytics Executive Education for Managers",
+		short: "Ask better questions, read evidence well and lead data teams.",
 		summary:
 			"Executive education in data, analytics and AI for working professionals: ask better questions, read evidence well and lead data teams.",
 		intro:
@@ -93,6 +98,7 @@ const RAW: Array<Omit<Programme, "number">> = [
 			alt: "Senior executive speaking with colleagues in a boardroom",
 		},
 		seoTitle: "Leadership Executive Education for Senior Managers",
+		short: "For professionals moving from running a function to leading a business.",
 		summary:
 			"Executive education in strategic leadership and general management for professionals moving from running a function to leading a business.",
 		intro:
@@ -125,6 +131,7 @@ const RAW: Array<Omit<Programme, "number">> = [
 			alt: "Product manager planning a roadmap on a whiteboard",
 		},
 		seoTitle: "Product Management Executive Education",
+		short: "Customer discovery, prioritisation, pricing and leading product teams.",
 		summary:
 			"Executive education in product management and growth: customer discovery, prioritisation, pricing, and leading product teams.",
 		intro:
@@ -157,6 +164,7 @@ const RAW: Array<Omit<Programme, "number">> = [
 			alt: "Financial charts with a magnifying glass and calculator",
 		},
 		seoTitle: "Finance and Strategy Executive Education",
+		short: "Read the numbers, value investments and link financial choices to long-term direction.",
 		summary:
 			"Executive education in finance and business strategy: read the numbers, value investments and link financial choices to long-term direction.",
 		intro:
@@ -186,6 +194,7 @@ const RAW: Array<Omit<Programme, "number">> = [
 		category: "Marketing & Growth",
 		image: { name: "social-media-marketing-plan", alt: "A social media marketing plan on a desk" },
 		seoTitle: "Digital Marketing and AI Executive Education",
+		short: "Strategy, measurement, customer data and responsible use of AI.",
 		summary:
 			"Executive education in digital marketing and AI for marketing leaders: strategy, measurement, customer data and responsible use of AI.",
 		intro:
@@ -215,6 +224,7 @@ const RAW: Array<Omit<Programme, "number">> = [
 		category: "People & HR",
 		image: { name: "hiring-interview", alt: "HR manager interviewing a candidate" },
 		seoTitle: "Strategic HR Executive Education",
+		short: "Workforce planning, performance, culture, people analytics and fair use of AI.",
 		summary:
 			"Executive education in strategic HR and people leadership: workforce planning, performance, culture, people analytics and fair use of AI.",
 		intro:

@@ -26,9 +26,8 @@
 	/* ---------- Surfaces & text ---------- */
 	--white: #ffffff;
 	--surface: #ffffff;
-	--ivory: #f6f3ed; /* warm tint for alternating surfaces */
-	--ivory-deep: #ede8de;
-	--surface-sunken: #faf8f4;
+	--ivory: #f6eee1; /* beige: every second section, and cards on white */
+	--ivory-deep: #ebdfcc;
 	--ink: var(--navy-900);
 	--ink-soft: #3b4a6b; /* 8.8:1 on white */
 	--ink-muted: #5b6884; /* ≥4.9:1 on white and ivory */

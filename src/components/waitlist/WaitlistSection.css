@@ -2,9 +2,8 @@
    Inline waitlist form section
    ================================================================ */
 .waitlist {
-	padding-top: 0;
 	/* faint brand glow behind the card for depth */
-	background: radial-gradient(60% 50% at 50% 35%, rgb(var(--blue-600-rgb) / 0.06), transparent 70%);
+	background-image: radial-gradient(60% 50% at 50% 35%, rgb(var(--blue-600-rgb) / 0.06), transparent 70%);
 }
 
 .wl {

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { ALUMNI_EMPLOYERS, AWARDS, CLIENTS, GROUP_FIGURES } from "../data/partnership";
+import { asset } from "../config";
+import { ALUMNI_EMPLOYERS, AWARDS, CLIENTS, GROUP_FIGURES, type Organisation } from "../data/partnership";
 import { Sparkles } from "./Icon";
 import { Photo } from "./Photo";
 
@@ -42,12 +43,22 @@ function CountUp({ value }: { value: string }) {
 	);
 }
 
-const Names = ({ title, names }: { title: string; names: string[] }) => (
+const Names = ({ title, names }: { title: string; names: Organisation[] }) => (
 	<div>
 		<h3>{title}</h3>
 		<ul>
 			{names.map((n) => (
-				<li key={n}>{n}</li>
+				<li key={n.name}>
+					<img
+						src={asset(`images/logos/${n.logo}`)}
+						alt={n.showName ? "" : n.name}
+						width={n.w}
+						height={n.h}
+						loading="lazy"
+						decoding="async"
+					/>
+					{n.showName && <span>{n.name}</span>}
+				</li>
 			))}
 		</ul>
 	</div>

@@ -1,8 +1,8 @@
 import type { PageProps } from "../App";
-import { FocusAreas, MarketSteps, Objectives, ReachMap, Statements } from "../components/AboutSections";
+import { Objectives, ReachMap, Statements } from "../components/AboutSections";
 import { GroupRecord } from "../components/GroupRecord";
 import { Leaders } from "../components/Leaders";
-import { Feature, MediaCards, PageHero, Section } from "../components/Page";
+import { Feature, PageHero, Section } from "../components/Page";
 import { asset } from "../config";
 import { GROUP } from "../data/company";
 import { TARGET_COUNTRIES } from "../data/profile";
@@ -19,35 +19,25 @@ export default function About({ route }: PageProps) {
 			<Section id="story" title="Why CareerJump exists">
 				<Feature photo="team-cubiccode-wall" caption="The Cubiccode team in Belagavi">
 					<p className="feature__lead">
-						CareerJump is an education and career advancement platform that connects working professionals with
-						international executive education.
+						Many professionals want to learn from an international university but cannot leave a job, a team or a
+						family to do it.
 					</p>
 					<p>
-						Many professionals want to learn from an international university but cannot leave a job, a team or a
-						family to do it. Universities want to reach those same people and often lack a trusted local partner.
-						CareerJump was started to bring the two together.
+						Universities want to reach those same people and often lack a trusted local partner. CareerJump was
+						started to bring the two together.
 					</p>
 					<p>
 						We are at an early stage: we are establishing our first university partnerships and building a founding
-						waitlist of interested professionals.
+						waitlist of interested professionals. How we treat learners and universities is set out in our{" "}
+						<a href={asset("quality-and-compliance/")}>quality and compliance standards</a>.
 					</p>
 				</Feature>
 			</Section>
-			<Section id="vision" title="Our vision and mission" tint>
+			<Section id="vision" title="Our vision and mission">
 				<Statements />
 			</Section>
-			<Section id="objectives" title="Our objectives">
-				<Objectives />
-				<FocusAreas />
-			</Section>
-			<Section id="values" title="What we stand for" tint>
-				<MediaCards
-					items={[
-						{ photo: "honest-conversation", title: "Honest recruitment", text: "We do not promise admission, visas, jobs or credentials. Those are not ours to give." },
-						{ photo: "joining-online-class", title: "Learner first", text: "If a programme does not suit someone’s goals, budget or schedule, we should say so." },
-						{ photo: "lecturer-recording-lesson", title: "Respect for academic standards", text: "Curriculum, admission, assessment and certificates belong to the university." },
-					]}
-				/>
+			<Section id="leadership" title="Co-founders">
+				<Leaders />
 			</Section>
 			<Section id="group" title="One group, three brands">
 				<ul className="brands">
@@ -73,19 +63,17 @@ export default function About({ route }: PageProps) {
 				</ul>
 				<GroupRecord />
 			</Section>
-			<Section id="leadership" title="Co-founders" tint>
-				<Leaders />
+			<Section id="objectives" title="Our objectives">
+				<Objectives />
 			</Section>
 			<Section
 				id="reach"
 				title="Building international academic connections"
-				intro="We aim to work with universities in these countries, and bring their programmes to professionals who want an international credential."
-				dark>
+				intro="We aim to work with universities in these countries, and bring their programmes to professionals who want an international credential.">
 				<ReachMap countries={TARGET_COUNTRIES} />
-				<h3 className="block__sub">How we develop each market</h3>
-				<MarketSteps />
 				<p className="note">
-					Expansion depends on university agreements, programme eligibility and local regulations.
+					We are also open to other markets. Expansion depends on university agreements, programme eligibility and
+					local regulations.
 				</p>
 			</Section>
 		</>

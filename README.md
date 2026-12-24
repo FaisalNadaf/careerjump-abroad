@@ -40,16 +40,18 @@ public/
   media/destinations/      7 destination clips (540×900, H.264) and posters
   images/{benefits,programmes,cta}/   AVIF / WebP / JPEG at responsive widths
   images/site/             page photos (founders, offices, countries, study); listed in src/data/photos.ts
+  images/logos/            client and employer logos on the About page; listed in src/data/partnership.ts
   og-image.jpg, favicon.ico, apple-touch-icon.png, site.webmanifest, robots.txt
 src/
   routes.ts                every page: path, title, description
   pages/                   one component per page; pages/articles/ holds article bodies
   data/partnership.ts      brochure figures and their sources; data/profile.ts holds the company profile text
   styles/showpieces.css    feature sections in AboutSections, GroupRecord, Scope and SubjectPanels;
-                           the map dots (public/images/world-dots.svg) come from Natural Earth data
+                           the maps (public/images/world-map*.svg) are drawn from Natural Earth data, India edition,
+                           which shows India’s borders as India recognises them
   entry-server.tsx         prerendering and structured data
   components/              Navbar, Hero, Destinations, Benefits, Programmes, FinalCta, Footer,
-                           Page (header, sections, photo cards), Photo, Slider, Showcase (photo tabs)
+                           Page (header, sections, photo cards), Photo, Slider
   components/waitlist/     context (open + prefill), inline form section, fields, schema and validation
   data/                    company facts, photos (alt text and sizes), articles, programme areas, destinations, benefits, form options, dial codes
   services/waitlist.ts     submission client (timeout, response checks, error mapping)
@@ -83,6 +85,29 @@ src/
 - Registrations are saved to a Google Sheet by `apps-script/Code.gs`. Success
   is shown only after the script confirms the save. See
   [docs/waitlist-backend.md](docs/waitlist-backend.md).
+
+## Where each topic lives
+
+Each topic has one page. Other pages link to it instead of repeating it.
+
+| Topic | Page |
+| --- | --- |
+| Founders, vision, objectives, group companies, target countries | About (`#leadership`, `#vision`, `#objectives`, `#group`, `#reach`) |
+| Career benefits, destinations | Home |
+| Steps for professionals, who programmes are for | How It Works |
+| Benefits, audience figures, who does what, pilot, partnership steps, enquiry form | For Universities (`#gains`, `#audience`, `#stages`, `#options`, `#start`, `#enquiry`) |
+| Proposed programmes and subjects | Programme Areas |
+| Topics and questions for one area | That area’s page |
+| Code of conduct, academic integrity, use of university names | Quality and Compliance |
+| What data is collected, stored and shared | Privacy Policy |
+
+Sections run in the order a visitor needs them: what it is, what it covers, proof, then the
+action to take. Section backgrounds alternate white and beige on every page. This is automatic for
+any section with the `tone` class (`Section` adds it), so sections can be moved freely. When you
+move a photo section, check that its `flip` prop still alternates the photo side.
+
+The waitlist form is on Home and on Join the Waitlist. The partner pack PDF links to
+`for-universities/#enquiry`, so keep the enquiry form there.
 
 ## Adding a page or article
 

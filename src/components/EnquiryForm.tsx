@@ -1,6 +1,5 @@
 import { useRef, useState, type FormEvent } from "react";
 import { CONTACT_EMAIL, asset } from "../config";
-import { LEADERS } from "../data/company";
 import { createSubmissionId, submitWaitlist } from "../services/waitlist";
 import { Button } from "./Button";
 import { AlertCircle, Check } from "./Icon";
@@ -38,25 +37,20 @@ const mailto = (d: Record<string, string>) =>
 		[...FIELDS.map((f) => `${f.label}: ${d[f.name] || "-"}`), "", d.message].join("\n"),
 	)}`;
 
-/** Who answers and what happens next, beside the form. */
+/** What happens next, beside the form. */
 function EnquiryAside() {
-	const contact = LEADERS[0];
 	return (
 		<div className="enquiry-panel__aside">
 			<Photo name="video-call-laptop" alt="" sizes="(min-width: 900px) 420px, 100vw" />
-			<div className="enquiry-panel__person">
-				<Photo name={contact.photo} alt="" sizes="64px" />
-				<p>
-					<strong>{contact.name}</strong>
-					Your contact for partnerships
-				</p>
-			</div>
 			<h3>What happens next</h3>
 			<ol>
 				<li>We read your message and reply by email.</li>
 				<li>We agree a time for a short call.</li>
 				<li>We send company documents if you want to go further.</li>
 			</ol>
+			<p>
+				<a href={asset("about/#leadership")}>Meet the founders</a>
+			</p>
 		</div>
 	);
 }

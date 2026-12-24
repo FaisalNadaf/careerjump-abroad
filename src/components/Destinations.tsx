@@ -327,7 +327,7 @@ export function Destinations() {
 	return (
 		<section
 			id="destinations"
-			className="section destinations"
+			className="section tone destinations"
 			aria-labelledby="destinations-title"
 			ref={sectionRef}>
 			<div className="container">

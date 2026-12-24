@@ -1,5 +1,6 @@
+import { useEffect, useRef } from "react";
 import { asset } from "../config";
-import { FOCUS_AREAS, MARKET_STEPS, MISSION, OBJECTIVES, VISION } from "../data/profile";
+import { MISSION, OBJECTIVES, VISION } from "../data/profile";
 import { Pin } from "./Icon";
 import { Photo } from "./Photo";
 import { Slider } from "./Slider";
@@ -46,84 +47,128 @@ export const Objectives = () => (
 	/>
 );
 
-/** Focus areas as one large centred line of type, with small photos set between the words. */
-export const FocusAreas = () => (
-	<div className="focus">
-		<h3>Our focus areas</h3>
-		<ul>
-			{FOCUS_AREAS.map((f) => (
-				<li key={f.text}>
-					{f.photo && <Photo name={f.photo} alt="" sizes="160px" />}
-					<span>{f.text}</span>
-				</li>
-			))}
-		</ul>
-	</div>
-);
-
-/** Positions on public/images/world-dots.svg (viewBox 1000 × 393), from each city's latitude and longitude. */
-const HOME = [696.8, 187.1] as const;
-const PINS: Array<{ name: string; x: number; y: number; dx: number; dy: number; end?: boolean }> = [
-	{ name: "Canada", x: 254.6, y: 97.7, dx: -12, dy: -6, end: true },
-	{ name: "United States", x: 270.1, y: 107.2, dx: -12, dy: 18, end: true },
-	{ name: "Ireland", x: 464.8, y: 66.5, dx: -11, dy: 4, end: true },
-	{ name: "United Kingdom", x: 482.4, y: 72.4, dx: -8, dy: -22, end: true },
-	{ name: "France", x: 489.5, y: 80.9, dx: -10, dy: 20, end: true },
-	{ name: "Germany", x: 521.3, y: 69.2, dx: 11, dy: -4 },
-	{ name: "Singapore", x: 781, y: 233.8, dx: 12, dy: 5 },
-	{ name: "Australia", x: 917.2, y: 347.2, dx: -13, dy: 5, end: true },
+/** Positions on the two world-map images (Robinson projection centred on 11°E, viewBox 1240 × 527). */
+const MAP = { w: 1240, h: 527 };
+const HOME = [848, 222] as const;
+/** In the order the routes are drawn. `at` is the end of the route, `bend` the height its curve is pulled
+    to (each has its own, so routes do not cross) and `label` the start of the name. */
+const PINS: Array<{
+	name: string;
+	at: [number, number];
+	bend: number;
+	label: [number, number];
+	anchor?: "end" | "middle";
+	leader?: [number, number];
+}> = [
+	{ name: "Singapore", at: [939.6, 302], bend: 188, label: [908, 326], anchor: "end", leader: [912, 320] },
+	{ name: "Germany", at: [617.9, 108], bend: 75, label: [618, 58], anchor: "middle", leader: [618, 64] },
+	{ name: "France", at: [593.7, 124.5], bend: 105, label: [560, 142], anchor: "end", leader: [564, 138] },
+	{ name: "United Kingdom", at: [583.7, 102], bend: 40, label: [560, 83], anchor: "end", leader: [564, 80] },
+	{ name: "Ireland", at: [564.6, 100], bend: 5, label: [551, 106], anchor: "end" },
+	{ name: "Australia", at: [1032, 402], bend: 152, label: [1032, 429], anchor: "middle" },
+	{ name: "United States", at: [272, 150], bend: 130, label: [272, 176], anchor: "middle" },
+	{ name: "Canada", at: [295, 88], bend: -140, label: [295, 114], anchor: "middle" },
 ];
 
-const arc = (x: number, y: number) => {
-	const [hx, hy] = HOME;
-	const lift = Math.abs(hx - x) * 0.24 + 14;
-	return `M${hx} ${hy}Q${((hx + x) / 2).toFixed(1)} ${(Math.min(hy, y) - lift).toFixed(1)} ${x} ${y}`;
-};
+/** Drawn once per route, from the bottom up: dark edge, glow, line, then the light that travels along it. */
+const LAYERS = ["casing", "glow", "route", "trail", "spark"] as const;
 
-/** Countries we aim to work in, drawn as routes from Belagavi. The list below the map carries the same names. */
-export const ReachMap = ({ countries }: { countries: string[] }) => (
-	<div className="reachmap">
-		<div className="reachmap__map" aria-hidden="true">
-			<img src={asset("images/world-dots.svg")} alt="" width={1000} height={393} loading="lazy" decoding="async" />
-			<svg viewBox="0 0 1000 393" focusable="false">
-				{PINS.map((p) => (
-					<path key={p.name} className="reachmap__route" d={arc(p.x, p.y)} pathLength={1} />
-				))}
-				{PINS.map((p) => (
-					<g key={p.name} className="reachmap__pin">
-						<circle cx={p.x} cy={p.y} r={4.5} />
-						<text x={p.x + p.dx} y={p.y + p.dy} textAnchor={p.end ? "end" : "start"}>
-							{p.name}
+/** Countries we aim to work in: raised out of the world map, with a route from India to each.
+    The routes are drawn each time the map scrolls into view, and stay still for reduced motion.
+    The names are on the map on wide screens and in the list on small ones. */
+export function ReachMap({ countries }: { countries: string[] }) {
+	const mapRef = useRef<HTMLDivElement>(null);
+
+	useEffect(() => {
+		const map = mapRef.current;
+		if (!map) return;
+		if (!("IntersectionObserver" in window)) {
+			map.classList.add("is-on");
+			return;
+		}
+		// Starts when a good part of the map is visible; resets once it is fully off screen.
+		const io = new IntersectionObserver(
+			([entry]) => {
+				if (entry.intersectionRatio >= 0.4) map.classList.add("is-on");
+				else if (!entry.isIntersecting) map.classList.remove("is-on");
+			},
+			{ threshold: [0, 0.4] },
+		);
+		io.observe(map);
+		return () => io.disconnect();
+	}, []);
+
+	return (
+		<div className="reachmap">
+			<div className="reachmap__map" ref={mapRef} aria-hidden="true">
+				<img src={asset("images/world-map.svg")} alt="" width={MAP.w} height={MAP.h} loading="lazy" decoding="async" />
+				<img
+					className="reachmap__raised"
+					src={asset("images/world-map-countries.svg")}
+					alt=""
+					width={MAP.w}
+					height={MAP.h}
+					loading="lazy"
+					decoding="async"
+				/>
+				<svg viewBox={`0 0 ${MAP.w} ${MAP.h}`} focusable="false">
+					<defs>
+						{[
+							["reach-west", 272],
+							["reach-east", 1032],
+						].map(([id, end]) => (
+							<linearGradient key={id} id={String(id)} gradientUnits="userSpaceOnUse" x1={HOME[0]} y1={0} x2={end} y2={0}>
+								<stop className="reachmap__from" offset="0" />
+								<stop className="reachmap__to" offset="0.5" />
+							</linearGradient>
+						))}
+					</defs>
+					<g>
+						{PINS.map(({ name, at: [x, y], bend }) => (
+							<g key={name} className="reachmap__trip">
+								{LAYERS.map((layer) => (
+									<path
+										key={layer}
+										className={`reachmap__${layer}`}
+										d={`M${HOME.join(" ")}Q${(HOME[0] + x) / 2} ${bend} ${x} ${y}`}
+										pathLength={1}
+										stroke={layer === "route" ? `url(#reach-${x < HOME[0] ? "west" : "east"})` : undefined}
+									/>
+								))}
+							</g>
+						))}
+					</g>
+					<g>
+						{PINS.map((p) => (
+							<g key={p.name} className="reachmap__pin">
+								<circle className="reachmap__ring" cx={p.at[0]} cy={p.at[1]} r={6} />
+								<g className="reachmap__name">
+									{p.leader && <path className="reachmap__leader" d={`M${p.at.join(" ")}L${p.leader.join(" ")}`} />}
+									<text x={p.label[0]} y={p.label[1]} textAnchor={p.anchor}>
+										{p.name}
+									</text>
+								</g>
+								<circle className="reachmap__dot" cx={p.at[0]} cy={p.at[1]} r={5} />
+							</g>
+						))}
+					</g>
+					<g className="reachmap__home">
+						<circle className="reachmap__pulse" cx={HOME[0]} cy={HOME[1]} r={15} />
+						<circle className="reachmap__halo" cx={HOME[0]} cy={HOME[1]} r={15} />
+						<circle cx={HOME[0]} cy={HOME[1]} r={7} />
+						<text x={820} y={264} textAnchor="end">
+							India
 						</text>
 					</g>
+				</svg>
+			</div>
+			<ul className="reachmap__list">
+				{countries.map((c) => (
+					<li key={c}>
+						<Pin size={16} /> {c}
+					</li>
 				))}
-				<g className="reachmap__home">
-					<circle className="reachmap__halo" cx={HOME[0]} cy={HOME[1]} r={13} />
-					<circle cx={HOME[0]} cy={HOME[1]} r={6} />
-					<text x={HOME[0] - 14} y={HOME[1] + 22} textAnchor="end">
-						Belagavi
-					</text>
-				</g>
-			</svg>
+			</ul>
 		</div>
-		<ul className="reachmap__list">
-			{countries.map((c) => (
-				<li key={c}>
-					<Pin size={16} /> {c}
-				</li>
-			))}
-		</ul>
-	</div>
-);
-
-/** Market development in order, as rising steps. */
-export const MarketSteps = () => (
-	<ol className="stairs">
-		{MARKET_STEPS.map((text, i) => (
-			<li key={text}>
-				<span aria-hidden="true">{i + 1}</span>
-				<p>{text}</p>
-			</li>
-		))}
-	</ol>
-);
+	);
+}
