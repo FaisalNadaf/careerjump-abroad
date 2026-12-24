@@ -576,10 +576,10 @@ export const PHOTOS = {
 		alt: "Portrait of Shivani Jadhav",
 		widths: [
 			640,
-			1024
+			768
 		],
-		w: 1024,
-		h: 1280
+		w: 768,
+		h: 1112
 	},
 	"signing-across-table": {
 		alt: "Two men signing papers across a table",

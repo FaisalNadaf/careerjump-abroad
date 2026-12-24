@@ -195,15 +195,20 @@ function Tile({ size = 40, children }: { size?: number; children: ReactNode }) {
 		</svg>
 	);
 }
+const LINKEDIN_IN =
+	"M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z";
 export const LinkedinLogo = ({ size }: { size?: number }) => (
 	<Tile size={size}>
 		<rect width="40" height="40" rx="9" fill="#0a66c2" />
-		<path
-			fill="#fff"
-			transform="translate(4 4) scale(1.3333)"
-			d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"
-		/>
+		<path fill="#fff" transform="translate(4 4) scale(1.3333)" d={LINKEDIN_IN} />
 	</Tile>
+);
+/** The LinkedIn logo in its own proportions, for use beside text. */
+export const LinkedinMark = ({ size = 24 }: { size?: number }) => (
+	<svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+		<rect width="24" height="24" rx="1.75" fill="#0a66c2" />
+		<path fill="#fff" d={LINKEDIN_IN} />
+	</svg>
 );
 export const WhatsappLogo = ({ size }: { size?: number }) => (
 	<Tile size={size}>

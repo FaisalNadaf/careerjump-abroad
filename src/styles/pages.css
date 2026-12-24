@@ -1051,8 +1051,8 @@
 }
 
 .leader__body {
-	display: grid;
-	align-content: start;
+	display: flex;
+	flex-direction: column;
 	gap: 8px;
 	padding: 28px;
 }
@@ -1075,7 +1075,12 @@
 	font-size: var(--fs-body-sm);
 }
 
-.leader__link svg,
+/* Pushed to the foot of the card, so both buttons line up. */
+.leader .btn {
+	align-self: flex-start;
+	margin-top: auto;
+}
+
 .visit svg {
 	display: inline-block;
 	vertical-align: -3px;
@@ -1606,6 +1611,19 @@
 }
 
 /* ---------- Smaller screens ---------- */
+/* Founder cards with little room for the button. */
+@media (min-width: 1024px) and (max-width: 1199px), (min-width: 520px) and (max-width: 599px), (max-width: 359px) {
+	.leader__body {
+		padding-inline: 20px;
+	}
+
+	.leader .btn {
+		gap: 8px;
+		padding-left: 16px;
+		font-size: var(--fs-body-sm);
+	}
+}
+
 @media (max-width: 1023px) {
 	.leaders {
 		grid-template-columns: minmax(0, 1fr);

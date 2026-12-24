@@ -1,5 +1,6 @@
 import { LEADERS } from "../data/company";
-import { ArrowUpRight } from "./Icon";
+import { LinkedinMark } from "./Icon";
+import { LinkButton } from "./LinkButton";
 import { Photo } from "./Photo";
 
 /** Founder portraits with published facts. */
@@ -17,9 +18,9 @@ export function Leaders() {
 								<li key={f}>{f}</li>
 							))}
 						</ul>
-						<a className="leader__link" href={l.linkedin} rel="noopener">
-							{l.name} on LinkedIn <ArrowUpRight size={16} />
-						</a>
+						<LinkButton variant="outline" href={l.linkedin} rel="noopener" icon={<LinkedinMark size={24} />}>
+							Connect on LinkedIn<span className="sr-only"> with {l.name}</span>
+						</LinkButton>
 					</div>
 				</li>
 			))}
