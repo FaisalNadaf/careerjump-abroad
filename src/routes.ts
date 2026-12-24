@@ -1,6 +1,10 @@
 import { ARTICLES } from "./data/articles";
 import { PROGRAMMES } from "./data/programmes";
 
+/** Change the date of a page (here or in data/articles.ts) whenever its text really changes. */
+const DEC_23 = "2026-12-23";
+const DEC_24 = "2026-12-24";
+
 /** One entry per page. The build writes real HTML, metadata and a sitemap entry for each. */
 export interface Route {
 	/** Always starts and ends with "/". */
@@ -16,6 +20,10 @@ export interface Route {
 	parent?: string;
 	/** Programme or article id for template pages. */
 	id?: string;
+	/** ISO date of the last real change to the page. Written to the sitemap, so keep it true. */
+	updated: string;
+	/** Picture shown when the page is shared, if not the general one. */
+	image?: { path: string; width: number; height: number; alt: string };
 	/** Keep out of search results and the sitemap. */
 	noindex?: boolean;
 }
@@ -23,14 +31,16 @@ export interface Route {
 export const ROUTES: Route[] = [
 	{
 		path: "/",
+		updated: DEC_24,
 		page: "Home",
 		name: "Home",
-		title: "International Executive Education for Professionals | CareerJump",
+		title: "International Executive Education Online | CareerJump",
 		description:
-			"CareerJump is building live online executive programmes with international universities for professionals who can’t step away from work. Join the founding waitlist.",
+			"CareerJump is building live online executive programmes with international universities for working professionals. Join the founding waitlist.",
 	},
 	{
 		path: "/for-universities/",
+		updated: DEC_24,
 		page: "ForUniversities",
 		name: "For Universities",
 		title: "University Partnerships for Executive Education | CareerJump",
@@ -39,6 +49,7 @@ export const ROUTES: Route[] = [
 	},
 	{
 		path: "/programme-areas/",
+		updated: DEC_24,
 		page: "ProgrammeAreas",
 		name: "Programme Areas",
 		title: "Executive Education Programme Areas | CareerJump",
@@ -53,17 +64,21 @@ export const ROUTES: Route[] = [
 		parent: "/programme-areas/",
 		title: `${p.seoTitle} | CareerJump`,
 		description: p.summary,
+		updated: DEC_24,
+		image: { path: `images/programmes/${p.image.name}.jpg`, width: 1280, height: 800, alt: p.image.alt },
 	})),
 	{
 		path: "/how-it-works/",
+		updated: DEC_24,
 		page: "HowItWorks",
 		name: "How It Works",
 		title: "How It Works for Working Professionals | CareerJump",
 		description:
-			"See each step from registering interest to receiving the university’s certificate, and who our executive programmes are for.",
+			"Each step from registering interest to the university’s certificate, who our executive programmes are for, and answers on cost, time and enrolment.",
 	},
 	{
 		path: "/about/",
+		updated: DEC_24,
 		page: "About",
 		name: "About",
 		title: "About CareerJump and the Cubiccode Group",
@@ -72,6 +87,7 @@ export const ROUTES: Route[] = [
 	},
 	{
 		path: "/quality-and-compliance/",
+		updated: DEC_24,
 		page: "Quality",
 		name: "Quality and Compliance",
 		title: "Quality, Compliance and Data Protection | CareerJump",
@@ -80,11 +96,12 @@ export const ROUTES: Route[] = [
 	},
 	{
 		path: "/insights/",
+		updated: DEC_24,
 		page: "Insights",
 		name: "Insights",
-		title: "Insights on Studying Abroad and Executive Education | CareerJump",
+		title: "Guides to Executive Education and Study Abroad | CareerJump",
 		description:
-			"Plain guides for working professionals: studying abroad or learning online, degrees and certificates, and choosing a programme format.",
+			"Plain guides for working professionals: executive education or an MBA, fees and paying from India, employer support, study plans and foreign degrees.",
 	},
 	...ARTICLES.map((a) => ({
 		path: `/insights/${a.id}/`,
@@ -94,9 +111,11 @@ export const ROUTES: Route[] = [
 		parent: "/insights/",
 		title: `${a.seoTitle} | CareerJump`,
 		description: a.summary,
+		updated: a.updated ?? a.date,
 	})),
 	{
 		path: "/contact/",
+		updated: DEC_24,
 		page: "Contact",
 		name: "Contact",
 		title: "Contact CareerJump | Professionals and Universities",
@@ -105,6 +124,7 @@ export const ROUTES: Route[] = [
 	},
 	{
 		path: "/join-the-waitlist/",
+		updated: DEC_24,
 		page: "JoinWaitlist",
 		name: "Join the Waitlist",
 		title: "Join the Founding Waitlist | CareerJump",
@@ -113,6 +133,7 @@ export const ROUTES: Route[] = [
 	},
 	{
 		path: "/privacy-policy/",
+		updated: DEC_23,
 		page: "Privacy",
 		name: "Privacy Policy",
 		title: "Privacy Policy | CareerJump",
@@ -121,6 +142,7 @@ export const ROUTES: Route[] = [
 	},
 	{
 		path: "/terms/",
+		updated: DEC_23,
 		page: "Terms",
 		name: "Terms of Use",
 		title: "Terms of Use | CareerJump",
@@ -128,6 +150,7 @@ export const ROUTES: Route[] = [
 	},
 	{
 		path: "/cookie-policy/",
+		updated: DEC_23,
 		page: "Cookies",
 		name: "Cookie Policy",
 		title: "Cookie Policy | CareerJump",
@@ -142,6 +165,7 @@ export const NOT_FOUND: Route = {
 	name: "Page not found",
 	title: "Page Not Found | CareerJump",
 	description: "This page does not exist or has moved.",
+	updated: DEC_24,
 	noindex: true,
 };
 

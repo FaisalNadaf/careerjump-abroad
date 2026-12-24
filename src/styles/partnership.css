@@ -619,7 +619,7 @@
 	color: var(--white);
 	font-family: var(--font-display);
 	font-size: 1.5rem;
-	font-weight: 600;
+	font-weight: 500;
 }
 
 .journey li:nth-child(even) .journey__n {

@@ -134,19 +134,40 @@ export const MediaCards = ({
 	</ul>
 );
 
+type Point = string | { title: string; text: string };
+
 /** Ruled list for the text side of a Feature. It stretches to the height of the photo, so use a
     larger size for fewer items: "xl" for two, "lg" for three, "md" for more. */
-export const Points = ({ items, size = "md" }: { items: string[]; size?: "md" | "lg" | "xl" }) => (
+export const Points = ({ items, size = "md" }: { items: Point[]; size?: "md" | "lg" | "xl" }) => (
 	<ul className={cx("points", size !== "md" && `points--${size}`)}>
 		{items.map((i) => (
-			<li key={i}>
+			<li key={typeof i === "string" ? i : i.title}>
 				<span className="points__tick" aria-hidden="true">
 					<Check />
 				</span>
-				{i}
+				{typeof i === "string" ? (
+					i
+				) : (
+					<div>
+						<h3>{i.title}</h3>
+						<p>{i.text}</p>
+					</div>
+				)}
 			</li>
 		))}
 	</ul>
+);
+
+/** Questions with short answers, all visible. */
+export const Answers = ({ items }: { items: Array<{ q: string; a: ReactNode }> }) => (
+	<dl className="answers">
+		{items.map(({ q, a }) => (
+			<div key={q} data-reveal>
+				<dt>{q}</dt>
+				<dd>{a}</dd>
+			</div>
+		))}
+	</dl>
 );
 
 /** Text beside a photo. The photo keeps its own proportions, and is cropped only when the text is

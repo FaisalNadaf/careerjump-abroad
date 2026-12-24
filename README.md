@@ -56,7 +56,6 @@ src/
   data/                    company facts, photos (alt text and sizes), articles, programme areas, destinations, benefits, form options, dial codes
   services/waitlist.ts     submission client (timeout, response checks, error mapping)
   hooks/                   media-query / reduced-motion, scroll reveal
-  lib/loader.ts            lifts the boot loading screen once the page has loaded
   styles/                  tokens.css (colour, type scale, radius, shadows, spacing, motion), base.css,
                            loader.css (self-contained loading screen styles)
 ```
@@ -66,12 +65,12 @@ src/
 - The animated CareerJump intro lives in `index.html` (`#loader`) with styles in
   `src/styles/loader.css`, so it paints before the app bundle runs.
 - It shows on the homepage only, once per browser tab.
-- It shows for 1.4s from navigation start, then lifts (`DURATION_MS` in
-  `src/lib/loader.ts`; the intro timings in `loader.css` are paced to fit). A CSS
-  fallback hides it after 4s if the app fails to start.
+- It shows for 1.4s from navigation start, then lifts (`DURATION_MS` in the script in
+  `index.html`; the intro timings in `loader.css` are paced to fit). It does not wait for the app.
+- On a slow connection, when less than half of that time is left, it is skipped and the page shows at once.
 - It is skipped for visitors who prefer reduced motion and is never shown without JavaScript.
-- To remove it, delete the `#loader` block and the loader stylesheet link from `index.html`,
-  and the `dismissLoader()` call in `src/main.tsx`.
+- To remove it, delete the `#loader` block, the loader stylesheet link and the intro part of the
+  script from `index.html`.
 
 ## Waitlist form
 
@@ -98,6 +97,7 @@ Each topic has one page. Other pages link to it instead of repeating it.
 | Benefits, audience figures, who does what, pilot, partnership steps, enquiry form | For Universities (`#gains`, `#audience`, `#stages`, `#options`, `#start`, `#enquiry`) |
 | Proposed programmes and subjects | Programme Areas |
 | Topics and questions for one area | That area’s page |
+| Fees, foreign payments, employer support, study plans, MBA comparison | One guide each in Insights; other pages link to it |
 | Code of conduct, academic integrity, use of university names | Quality and Compliance |
 | What data is collected, stored and shared | Privacy Policy |
 
@@ -113,7 +113,21 @@ The waitlist form is on Home and on Join the Waitlist. The partner pack PDF link
 
 1. Add an entry to `src/routes.ts` (articles: `src/data/articles.ts`).
 2. Create the component in `src/pages/` (articles: `src/pages/articles/`).
-3. Run `npm run build`. The page, its tags and its sitemap entry are generated.
+   For an article, also import it in `src/pages/Article.tsx`.
+3. Run `npm run build`. The page, its tags, its share image and its sitemap entry are generated.
+
+When the text of a page really changes, change its `updated` date in `src/routes.ts` (articles:
+`updated` in `src/data/articles.ts`). It goes into the sitemap, and search engines ignore dates
+that are not true.
+
+## Search and speed
+
+- Long text for the programme area pages is in `src/data/programmeDetails.ts`, which only those
+  pages download. Write each area from scratch; no sentence should appear on two pages.
+- The heading font has small "core" files (`src/styles/fonts.css`) with weights 400 and 500 only.
+  Another weight needs a new core file, cut from the full file with fontTools.
+- The hero posters are AVIF with WebP as the fallback. If you replace one, replace both files.
+- Addresses from the old job board are answered in `public/.htaccess`.
 
 Do not use `style={...}` for anything visible on first load: the security policy
 blocks style attributes in prerendered HTML. Use CSS, or `src/lib/styleRef.ts`.

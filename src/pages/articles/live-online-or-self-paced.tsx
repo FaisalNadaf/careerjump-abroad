@@ -68,6 +68,10 @@ export default function Body() {
 				<li>If you kept most of them, a live programme is realistic. If not, start with something shorter.</li>
 			</ol>
 			<p>
+				Once you have chosen, use our{" "}
+				<a href={asset("insights/study-while-working-full-time/")}>sample study week for people in full-time work</a>.
+			</p>
+			<p>
 				CareerJump is focusing on live online programmes. You can see the{" "}
 				<a href={asset("programme-areas/")}>programme areas we are building</a> or read{" "}
 				<a href={asset("insights/study-abroad-or-learn-online/")}>

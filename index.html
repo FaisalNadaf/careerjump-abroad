@@ -48,13 +48,13 @@
 			rel="preload"
 			as="font"
 			type="font/woff2"
-			href="/fonts/newsreader-normal-latin.woff2"
+			href="/fonts/newsreader-500-core.woff2"
 			crossorigin />
 		<link
 			rel="preload"
 			as="font"
 			type="font/woff2"
-			href="/fonts/hanken-grotesk-normal-latin.woff2"
+			href="/fonts/hanken-grotesk-latin.woff2"
 			crossorigin />
 
 		<!-- home:start (removed from other pages) -->
@@ -62,15 +62,15 @@
 		<link
 			rel="preload"
 			as="image"
-			href="/media/hero/hero-poster-mobile.webp"
-			type="image/webp"
+			href="/media/hero/hero-poster-mobile.avif"
+			type="image/avif"
 			media="(max-width: 767px) and (orientation: portrait)"
 			fetchpriority="high" />
 		<link
 			rel="preload"
 			as="image"
-			href="/media/hero/hero-poster.webp"
-			type="image/webp"
+			href="/media/hero/hero-poster.avif"
+			type="image/avif"
 			media="(min-width: 768px), (orientation: landscape)"
 			fetchpriority="high" />
 
@@ -84,23 +84,37 @@
 		<script>
 			(function (root) {
 				root.classList.add("js");
-				// The intro plays on the homepage only, once per tab session.
-				if (location.pathname !== "/") return;
+				if (location.hash) root.classList.add("is-ready"); // see .tone in base.css
+				// The intro plays on the homepage only, once per tab session. It lifts 1.4s after
+				// navigation start without waiting for the app, because the page is already readable.
+				// If less than half of that is left, there is no time to play it, so the page shows at once.
+				var DURATION_MS = 1400;
+				if (location.pathname !== "/" || performance.now() > DURATION_MS / 2) return;
+				if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 				try {
 					if (sessionStorage.getItem("cj-intro")) return;
 					sessionStorage.setItem("cj-intro", "1");
 				} catch (e) {}
 				root.classList.add("intro", "is-loading");
-				// Safety net: never keep the page locked if the app fails to boot.
-				setTimeout(function () {
+				function lift() {
+					root.classList.add("is-loaded");
 					root.classList.remove("is-loading");
-				}, 4000);
+					setTimeout(function () {
+						var loader = document.getElementById("loader");
+						if (loader) loader.remove();
+						root.classList.remove("is-loaded", "intro");
+					}, 1000);
+				}
+				setTimeout(function () {
+					if (document.readyState !== "loading") lift();
+					else document.addEventListener("readystatechange", lift, { once: true });
+				}, DURATION_MS - performance.now());
 			})(document.documentElement);
 		</script>
 	</head>
 	<body>
 		<!-- home:start -->
-		<!-- Boot loader: decorative, lifted by src/lib/loader.ts -->
+		<!-- Boot loader: decorative, lifted by the script above -->
 		<div
 			class="loader"
 			id="loader"

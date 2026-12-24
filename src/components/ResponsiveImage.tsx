@@ -50,7 +50,7 @@ export function ResponsiveImage({
 				width={width}
 				height={height}
 				loading={loading}
-				decoding="async"
+				decoding={loading === "eager" ? "sync" : "async"}
 				fetchPriority={fetchPriority}
 				className={className}
 				style={style}

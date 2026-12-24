@@ -4,10 +4,31 @@ import { renderToString } from "react-dom/server";
 import App, { loadPage } from "./App";
 import { CONTACT_EMAIL } from "./config";
 import { ARTICLES } from "./data/articles";
-import { COMPANY } from "./data/company";
+import { COMPANY, LEADERS, OPENING_HOURS } from "./data/company";
+import { PHOTOS } from "./data/photos";
 import { NOT_FOUND, ROUTES, type Route } from "./routes";
 
 export { NOT_FOUND, ROUTES };
+
+/** Picture for social previews and structured data; articles use their header photo. */
+export function shareImage(route: Route) {
+	const article = route.page === "Article" && ARTICLES.find((a) => a.id === route.id);
+	if (!article) return route.image;
+	const p = PHOTOS[article.photo];
+	return { path: `images/site/${article.photo}.jpg`, width: p.w, height: p.h, alt: p.alt };
+}
+
+const PAGE_TYPES: Record<string, string> = {
+	About: "AboutPage",
+	Contact: "ContactPage",
+	Insights: "CollectionPage",
+	ProgrammeAreas: "CollectionPage",
+};
+
+const to24h = (t: string) => {
+	const [hour, half] = t.split(" ");
+	return `${String((Number(hour) % 12) + (half === "pm" ? 12 : 0)).padStart(2, "0")}:00`;
+};
 
 export async function render(route: Route) {
 	const Page = await loadPage(route);
@@ -29,7 +50,8 @@ export function structuredData(route: Route, site: string) {
 			"@id": org,
 			name: COMPANY.brand,
 			url: `${site}/`,
-			logo: `${site}/icon-192.png`,
+			logo: { "@type": "ImageObject", url: `${site}/icon-192.png`, width: 192, height: 192 },
+			image: `${site}/og-image.jpg`,
 			email: CONTACT_EMAIL,
 			telephone: COMPANY.phone,
 			sameAs: [COMPANY.linkedin],
@@ -39,6 +61,31 @@ export function structuredData(route: Route, site: string) {
 				url: "https://cubiccode.in/",
 				foundingDate: COMPANY.founded,
 				sameAs: [COMPANY.parentLinkedin],
+				...(route.path === "/about/" && {
+					founder: LEADERS.map((l) => ({
+						"@type": "Person",
+						name: l.name,
+						jobTitle: l.role,
+						image: `${site}/images/site/${l.photo}.jpg`,
+						sameAs: [l.linkedin],
+					})),
+				}),
+			},
+			contactPoint: {
+				"@type": "ContactPoint",
+				contactType: "customer support",
+				telephone: COMPANY.phone,
+				email: CONTACT_EMAIL,
+				availableLanguage: "en",
+				hoursAvailable: OPENING_HOURS.filter(([, t]) => t).map(([day, t]) => {
+					const [opens, closes] = t.split(" to ");
+					return {
+						"@type": "OpeningHoursSpecification",
+						dayOfWeek: `https://schema.org/${day}`,
+						opens: to24h(opens),
+						closes: to24h(closes),
+					};
+				}),
 			},
 			address: {
 				"@type": "PostalAddress",
@@ -61,16 +108,35 @@ export function structuredData(route: Route, site: string) {
 		});
 	}
 
+	const picture = shareImage(route);
+	const image = `${site}/${picture?.path ?? "og-image.jpg"}`;
+	const url = `${site}${route.path}`;
 	const article = route.page === "Article" && ARTICLES.find((a) => a.id === route.id);
+
+	if (!route.noindex) {
+		graph.push({
+			"@type": PAGE_TYPES[route.page] ?? "WebPage",
+			"@id": `${url}#webpage`,
+			url,
+			name: route.title,
+			description: route.description,
+			inLanguage: "en",
+			dateModified: route.updated,
+			primaryImageOfPage: image,
+			isPartOf: { "@type": "WebSite", "@id": `${site}/#website`, name: COMPANY.brand, url: `${site}/` },
+			...(route.path !== "/" && { breadcrumb: { "@id": `${url}#breadcrumb` } }),
+		});
+	}
 	if (article) {
 		graph.push({
 			"@type": "Article",
 			headline: article.title,
 			description: article.summary,
 			datePublished: article.date,
-			dateModified: article.date,
-			mainEntityOfPage: `${site}${route.path}`,
-			image: `${site}/og-image.jpg`,
+			dateModified: route.updated,
+			inLanguage: "en",
+			mainEntityOfPage: { "@id": `${url}#webpage` },
+			image,
 			author: { "@type": "Organization", name: COMPANY.brand, url: `${site}/about/` },
 			publisher: { "@type": "Organization", name: COMPANY.brand, logo: `${site}/icon-192.png` },
 		});
@@ -81,6 +147,7 @@ export function structuredData(route: Route, site: string) {
 		const trail = [ROUTES[0], ...(parent ? [parent] : []), route];
 		graph.push({
 			"@type": "BreadcrumbList",
+			"@id": `${url}#breadcrumb`,
 			itemListElement: trail.map((r, i) => ({
 				"@type": "ListItem",
 				position: i + 1,

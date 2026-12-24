@@ -17,7 +17,7 @@ export default function About({ route }: PageProps) {
 				lead="We connect experienced professionals with international executive education, and help universities reach them."
 			/>
 			<Section id="story" title="Why CareerJump exists">
-				<Feature photo="team-cubiccode-wall" caption="The Cubiccode team in Belagavi">
+				<Feature photo="team-new-office" caption="The team and learners in the new Belagavi office">
 					<p className="feature__lead">
 						Many professionals want to learn from an international university but cannot leave a job, a team or a
 						family to do it.

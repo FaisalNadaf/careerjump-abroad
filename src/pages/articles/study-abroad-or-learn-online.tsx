@@ -31,7 +31,9 @@ export default function Body() {
 				<li>
 					<strong>Build an honest budget.</strong> Add tuition, rent, insurance, visa fees and travel. Then
 					add the salary you will not earn while you study. For experienced professionals, lost income can be
-					one of the largest costs.
+					one of the largest costs. See{" "}
+					<a href={asset("insights/pay-foreign-university-from-india/")}>how to pay a foreign university from India</a>
+					.
 				</li>
 				<li>
 					<strong>Apply, arrange funding and then apply for a visa.</strong> Start early: applications, loans and

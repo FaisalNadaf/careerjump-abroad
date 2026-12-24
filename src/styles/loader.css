@@ -2,7 +2,7 @@
    Boot loader (index.html #loader)
    Self-contained: it renders before the app's tokens and styles load.
    Homepage only, once per tab session (html.intro, set in index.html), and
-   only when motion is welcome. src/lib/loader.ts lifts it 1.4s after
+   only when motion is welcome. The script in index.html lifts it 1.4s after
    navigation start. A CSS fallback hides it after 4s if the app never boots.
    ================================================================ */
 .loader {

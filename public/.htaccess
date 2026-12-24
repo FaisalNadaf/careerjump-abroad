@@ -15,8 +15,12 @@ ErrorDocument 404 /404.html
 	RewriteCond %{HTTP_HOST} ^www\.careerjump\.co\.in$ [NC]
 	RewriteRule ^(.*)$ https://careerjump.co.in/$1 [R=301,L]
 
+	# /about/index.html and /about/ are the same page: keep one address
+	RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?]
+	RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
+
 	# Pages from the old job board. "Gone" (410) tells search engines to drop them.
-	RewriteRule ^(careers|job-openings)(/.*)?$ - [G,L]
+	RewriteRule ^(careers|job-openings|join-talent-pool)(/.*)?$ - [G,L]
 	RewriteRule ^about-career-jump/?$ /about/ [R=301,L]
 </IfModule>
 

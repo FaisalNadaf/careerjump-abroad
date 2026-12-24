@@ -18,8 +18,8 @@ export function Logo({ tone = "dark", className, loading = "eager", fetchPriorit
 				className={className}
 				src={`${base}.png`}
 				alt="CareerJump"
-				width={600}
-				height={131}
+				width={450}
+				height={98}
 				loading={loading}
 				decoding="async"
 				fetchPriority={fetchPriority}

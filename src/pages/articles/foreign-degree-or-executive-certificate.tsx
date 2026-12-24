@@ -6,7 +6,9 @@ export default function Body() {
 			<p>
 				A degree is a full academic qualification, used for further study, regulated jobs and formal
 				eligibility. An executive certificate shows that you completed a shorter programme designed for
-				experienced professionals. Neither replaces the other, so start with what you need it for.
+				experienced professionals. Neither replaces the other, so start with what you need it for. If the degree you
+				have in mind is an MBA, compare{" "}
+				<a href={asset("insights/executive-education-or-mba/")}>executive education and an MBA</a> as well.
 			</p>
 			<h2>The main differences</h2>
 			<div className="table-wrap" tabIndex={0} role="region" aria-label="Degree and certificate compared">

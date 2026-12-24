@@ -156,6 +156,22 @@ main:focus {
 	background-color: var(--section-bg);
 }
 
+/* Sections well below the header are laid out only when the visitor gets near them, which halves the
+   work before a page first shows. On Home this is for phones only: larger screens have pinned
+   sections that measure the page. `is-ready` ends it once the page has started (src/main.tsx), or
+   at once when the address points to a section (index.html), so that scrolling to a section is exact. */
+html:not(.is-ready) .page-hero ~ .tone:nth-child(n + 4) {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 800px;
+}
+
+@media (max-width: 767px) {
+	html:not(.is-ready) .hero ~ .tone:nth-child(n + 3) {
+		content-visibility: auto;
+		contain-intrinsic-size: auto 800px;
+	}
+}
+
 .tone:nth-child(even of .tone) {
 	--section-bg: var(--ivory);
 	--card-bg: var(--white);

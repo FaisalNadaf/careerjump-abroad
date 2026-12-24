@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { asset } from "../config";
-import { useDecorativeVideoAllowed, useMediaQuery } from "../hooks/useMediaQuery";
+import { useDecorativeVideoAllowed } from "../hooks/useMediaQuery";
 import { cx } from "../lib/cx";
 import { Button } from "./Button";
 import { useWaitlist } from "./waitlist/WaitlistContext";
@@ -8,8 +8,8 @@ import "./Hero.css";
 
 /* Keep in sync with the <link rel="preload"> tags in index.html. */
 const MOBILE_MEDIA = "(max-width: 767px) and (orientation: portrait)";
-const POSTER_DESKTOP = asset("media/hero/hero-poster.webp");
-const POSTER_MOBILE = asset("media/hero/hero-poster-mobile.webp");
+const POSTER_DESKTOP = asset("media/hero/hero-poster");
+const POSTER_MOBILE = asset("media/hero/hero-poster-mobile");
 
 export function Hero() {
 	const { open } = useWaitlist();
@@ -17,7 +17,6 @@ export function Hero() {
 	// The poster is the first view; the video downloads only after the page has loaded.
 	const [pageLoaded, setPageLoaded] = useState(false);
 	const allowVideo = videoWanted && pageLoaded;
-	const isMobile = useMediaQuery(MOBILE_MEDIA);
 	const frameRef = useRef<HTMLDivElement>(null);
 	const videoRef = useRef<HTMLVideoElement>(null);
 	const [playing, setPlaying] = useState(false);
@@ -55,21 +54,23 @@ export function Hero() {
 			<div className="hero__frame" ref={frameRef}>
 				<div className="hero__media" aria-hidden="true">
 					<picture>
-						<source media={MOBILE_MEDIA} srcSet={POSTER_MOBILE} type="image/webp" />
+						<source media={MOBILE_MEDIA} srcSet={`${POSTER_MOBILE}.avif`} type="image/avif" />
+						<source media={MOBILE_MEDIA} srcSet={`${POSTER_MOBILE}.webp`} type="image/webp" />
+						<source srcSet={`${POSTER_DESKTOP}.avif`} type="image/avif" />
 						<img
 							className="hero__poster"
-							src={POSTER_DESKTOP}
+							src={`${POSTER_DESKTOP}.webp`}
 							alt=""
 							width={1500}
 							height={800}
 							fetchPriority="high"
-							decoding="async"
 						/>
 					</picture>
+					{/* No `poster` here: the picture above shows until the video plays, and a poster would
+					    make phones download the desktop picture as well. */}
 					<video
 						ref={videoRef}
 						className={cx("hero__video", playing && "is-playing")}
-						poster={isMobile ? POSTER_MOBILE : POSTER_DESKTOP}
 						autoPlay={allowVideo}
 						muted
 						loop

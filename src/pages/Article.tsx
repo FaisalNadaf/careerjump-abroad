@@ -3,14 +3,22 @@ import type { PageProps } from "../App";
 import { PageHero, Prose } from "../components/Page";
 import { asset } from "../config";
 import { ARTICLES } from "../data/articles";
+import EmployerPays from "./articles/employer-sponsored-executive-education";
+import ExecEdOrMba from "./articles/executive-education-or-mba";
 import DegreeOrCertificate from "./articles/foreign-degree-or-executive-certificate";
 import LiveOrSelfPaced from "./articles/live-online-or-self-paced";
+import PayFromIndia from "./articles/pay-foreign-university-from-india";
 import AbroadOrOnline from "./articles/study-abroad-or-learn-online";
+import StudyWhileWorking from "./articles/study-while-working-full-time";
 
 const BODIES: Record<string, ComponentType> = {
 	"study-abroad-or-learn-online": AbroadOrOnline,
 	"foreign-degree-or-executive-certificate": DegreeOrCertificate,
 	"live-online-or-self-paced": LiveOrSelfPaced,
+	"executive-education-or-mba": ExecEdOrMba,
+	"pay-foreign-university-from-india": PayFromIndia,
+	"employer-sponsored-executive-education": EmployerPays,
+	"study-while-working-full-time": StudyWhileWorking,
 };
 
 const formatDate = (iso: string) =>
@@ -19,12 +27,13 @@ const formatDate = (iso: string) =>
 export default function Article({ route }: PageProps) {
 	const article = ARTICLES.find((a) => a.id === route.id)!;
 	const Body = BODIES[article.id];
+	const updated = article.updated ?? article.date;
 	return (
 		<article>
 			<PageHero route={route} title={article.title} lead={article.summary} photo={article.photo} />
 			<Prose>
 				<p className="prose__meta">
-					By CareerJump. Updated <time dateTime={article.date}>{formatDate(article.date)}</time>
+					By CareerJump. Updated <time dateTime={updated}>{formatDate(updated)}</time>
 				</p>
 				<Body />
 				<h2>More guides</h2>

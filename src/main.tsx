@@ -7,7 +7,6 @@ import "./styles/showpieces.css";
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App, { loadPage } from "./App";
-import { dismissLoader } from "./lib/loader";
 import { findRoute } from "./routes";
 
 const root = document.getElementById("root")!;
@@ -22,5 +21,9 @@ loadPage(route).then((Page) => {
 	// Production HTML is prerendered; the dev server starts from an empty root.
 	if (root.firstElementChild) hydrateRoot(root, app);
 	else createRoot(root).render(app);
-	dismissLoader();
+
+	// The first view is up, so lay out the rest of the page (see .tone in base.css).
+	const ready = () => document.documentElement.classList.add("is-ready");
+	if ("requestIdleCallback" in window) requestIdleCallback(ready, { timeout: 1500 });
+	else setTimeout(ready, 500);
 });
